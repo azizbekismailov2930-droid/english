@@ -2615,7 +2615,7 @@
             <span class="badge badge-blue">Pro Plan ⭐</span>
             <span class="badge badge-green" id="save-badge" style="display:none;">Save 30%</span>
           </div>
-          <h3 style="font-size:1.7rem;margin:10px 0;" id="pro-price">$9 <span style="font-size:0.9rem;color:var(--faint);font-weight:500;">/ month</span></h3>
+          <h3 style="font-size:1.7rem;margin:10px 0;" id="pro-price">115,000 so'm <span style="font-size:0.9rem;color:var(--faint);font-weight:500;">/ month</span></h3>
           <ul style="list-style:none;display:grid;gap:8px;color:var(--muted);font-size:0.9rem;margin-bottom:18px;">
             <li>✓ Everything in Free + Locked Pro Lessons</li>
             <li>✓ Daily Plan (Vocab, Reading, Listening, Writing, Speaking)</li>
@@ -2808,6 +2808,33 @@
               <tr><td>Jasur K.</td><td>Monthly Pro</td><td><span class="badge badge-green">Active</span></td></tr>
               <tr><td>Dilnoza T.</td><td>Free</td><td><span class="badge badge-blue">Free</span></td></tr>
             </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SUBMITTED PAYMENTS (ADMIN QUEUE — UZS) -->
+      <div class="card" style="margin-top:22px;" id="admin-payments-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+          <div>
+            <h3 style="margin-bottom:2px;">Submitted Payments (Admin Queue) <span class="badge badge-amber" id="pending-payments-badge">0 pending</span></h3>
+            <p style="font-size:0.84rem;color:var(--muted);">Approve to unlock Pro status, or reject invalid receipts.</p>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="clearProcessedPayments()">Clear Approved/Rejected</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="compare-table" style="font-size:0.84rem;">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Contact / Telegram</th>
+                <th>Plan</th>
+                <th>Amount (UZS)</th>
+                <th>Receipt ID</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="admin-payments-tbody"></tbody>
           </table>
         </div>
       </div>
@@ -7788,16 +7815,24 @@ window.IELTSFLOW_FIREBASE_OPTIONS = {
   Promise.all([
     import(BASE + 'firebase-app.js'),
     import(BASE + 'firebase-auth.js'),
-    import(BASE + 'firebase-firestore.js')
-  ]).then(function (m) { start(m[0], m[1], m[2]); })
+    import(BASE + 'firebase-firestore.js'),
+    import(BASE + 'firebase-functions.js')
+  ]).then(function (m) { start(m[0], m[1], m[2], m[3]); })
     .catch(function (err) {
       console.warn('[IELTSFlow] Firebase could not load - staying in local demo mode.', err);
     });
 
-  function start(A, Au, F) {
+  function start(A, Au, F, Fn) {
     var app = A.initializeApp(cfg);
     var auth = Au.getAuth(app);
     var db = F.getFirestore(app);
+    var functions = Fn.getFunctions(app, 'us-central1');
+    // Keep only the authenticated-user accessor for the Telegram contact flow.
+    // No external checkout callable is initialized here.
+    window.IELTSFLOW_PAYMENT_API = {
+      getUser: function () { return auth.currentUser || null; }
+    };
+    window.dispatchEvent(new Event('ieltsflow-payment-ready'));
     var user = null;
     var ready = false;       // true after first cloud merge for the signed-in user
     var pending = {};        // key -> value waiting to upload
@@ -7950,12 +7985,8 @@ window.IELTSFLOW_FIREBASE_OPTIONS = {
       if (role === 'free' && !user) { if (window.openAuthModal) window.openAuthModal(); return; }
       // other demo roles are disabled while real accounts are on
     };
-    if (!opts.allowDemoCheckout) {
-      window.handleSubscribe = function () {
-        if (!user) { toast('Please log in first.', 'info'); if (window.openAuthModal) window.openAuthModal(); return; }
-        toast('Online payment is not connected yet. Pro is switched on for your account by the admin.', 'info');
-      };
-    }
+    // Checkout is owned by the payment controller appended at the end of this file.
+    // Do not replace window.handleSubscribe here: that caused the previous checkout conflict.
 
     /* ---------- cloud data: merge + save ---------- */
     function collectLocal() {
@@ -8565,6 +8596,121 @@ html:has(#auth-modal.open),body:has(#auth-modal.open){
   #auth-modal.auth-backdrop.open{color-scheme:light}
 }
 </style>
+
+
+<!-- ============================================================
+     IELTSFLOW TELEGRAM PAYMENT CONTACT (UZS)
+     Manual payment confirmation: Telegram is the only payment contact.
+     Pro access must be granted by an authorized admin after payment is checked.
+     ============================================================ -->
+<style id="uzs-payment-patch-styles">
+  .uzs-badge-pending { background: var(--amber-soft); color: var(--amber); }
+  .uzs-badge-approved { background: var(--green-soft); color: var(--green); }
+  .uzs-badge-rejected { background: var(--danger-soft); color: var(--danger); }
+  .tg-upgrade-btn { background:#229ED9; color:#fff; border:none; width:100%; font-weight:700; }
+  .tg-upgrade-btn:hover { background:#1b8cc2; transform:translateY(-1px); }
+  .uzs-hint { font-size:.76rem; color:var(--muted); background:var(--surface-2); border:1px dashed var(--border-strong); border-radius:10px; padding:8px 10px; margin:12px 0; line-height:1.45; }
+</style>
+<script id="uzs-payment-patch-script">
+(() => {
+  'use strict';
+
+  // Reuse the Telegram account already configured in this HTML file.
+  const PAYMENT_CONFIG = {
+    prices: { monthly: 115000, yearly: 920000 },
+    labels: { monthly: "115,000 so'm", yearly: "920,000 so'm" },
+    telegramUsername: 'kaxramonovich001',
+    telegramSupport: 'https://t.me/kaxramonovich001',
+    telegramHandle: '@kaxramonovich001'
+  };
+  let currentBilling = 'monthly';
+  const STATE_KEY = 'ieltsflow_state_v1';
+
+  function notify(msg, type='info') {
+    const stack=document.getElementById('toast-stack');
+    if(!stack) return alert(msg);
+    const el=document.createElement('div'); el.className=`toast ${type}`; el.textContent=msg;
+    stack.appendChild(el); setTimeout(()=>el.remove(),3800);
+  }
+  function getSavedState(){try{return JSON.parse(localStorage.getItem(STATE_KEY)||'{}')}catch{return {}}}
+  function getSavedRole(){const st=getSavedState();return st.role||localStorage.getItem('ieltsflow_role')||'visitor'}
+  function getUserContact(){
+    const st=getSavedState();
+    const user=window.IELTSFLOW_PAYMENT_API?.getUser?.();
+    return (user&&user.email)||st.email||st.userEmail||localStorage.getItem('ieltsflow_user_email')||'Not provided';
+  }
+  function openTelegramPayment(){
+    const plan=currentBilling==='yearly'?'Yearly Pro':'Monthly Pro';
+    const amount=currentBilling==='yearly'?PAYMENT_CONFIG.labels.yearly:PAYMENT_CONFIG.labels.monthly;
+    const message=[
+      'Hello! I would like to purchase IELTSFlow Pro.',
+      `Plan: ${plan}`,
+      `Price: ${amount}`,
+      `Account email: ${getUserContact()}`,
+      'Please send me the payment instructions.'
+    ].join('\n');
+    const url=`https://t.me/${PAYMENT_CONFIG.telegramUsername}?text=${encodeURIComponent(message)}`;
+    const opened=window.open(url,'_blank');
+    if(opened) opened.opener=null;
+    else window.location.href=url;
+  }
+
+  const originalSetBilling=window.setBilling;
+  window.setBilling=function(type){
+    currentBilling=type==='yearly'?'yearly':'monthly';
+    if(typeof originalSetBilling==='function') originalSetBilling(type);
+    const priceEl=document.getElementById('pro-price');
+    if(priceEl) priceEl.innerHTML=currentBilling==='yearly'
+      ? `${PAYMENT_CONFIG.labels.yearly} <span style="font-size:.9rem;color:var(--faint);font-weight:500;">/ year</span>`
+      : `${PAYMENT_CONFIG.labels.monthly} <span style="font-size:.9rem;color:var(--faint);font-weight:500;">/ month</span>`;
+  };
+
+  // This is the single subscription handler. It never grants Pro in the browser.
+  window.handleSubscribe=function(){
+    const role=getSavedRole();
+    if(role==='pro'||role==='admin'){notify('Your Pro subscription is already active! ✓','success');return;}
+    const user=window.IELTSFLOW_PAYMENT_API?.getUser?.();
+    if(window.IELTSFLOW_PAYMENT_API && !user){
+      notify('Please sign in before contacting us about IELTSFlow Pro.','info');
+      if(window.openAuthModal) window.openAuthModal();
+      return;
+    }
+    const plan=currentBilling==='yearly'?'Yearly Pro':'Monthly Pro';
+    const amount=currentBilling==='yearly'?PAYMENT_CONFIG.labels.yearly:PAYMENT_CONFIG.labels.monthly;
+    const modal=document.createElement('div');
+    modal.className='modal-backdrop open'; modal.id='telegram-payment-modal';
+    modal.setAttribute('role','dialog'); modal.setAttribute('aria-modal','true');
+    modal.innerHTML=`
+      <div class="modal-card" style="max-width:440px;width:calc(100% - 28px);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:12px;">
+          <h3 style="margin:0;">Connect to Pro Payment</h3>
+          <button class="icon-pill" type="button" id="tg-payment-close" aria-label="Close">×</button>
+        </div>
+        <div style="background:var(--primary-soft);border:1px solid var(--primary-border);border-radius:14px;padding:13px 14px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;">
+          <div><div style="font-size:.75rem;color:var(--muted);font-weight:700;">SELECTED PLAN</div><strong>${plan}</strong></div>
+          <strong style="font-size:1.05rem;color:var(--primary);white-space:nowrap;">${amount}</strong>
+        </div>
+        <p style="font-size:.88rem;color:var(--muted);line-height:1.6;">Continue to Telegram to contact IELTSFlow support. You will receive payment instructions there. Your Pro access will be activated by the administrator after your payment is confirmed.</p>
+        <button class="btn tg-upgrade-btn" type="button" id="tg-payment-continue" style="width:100%;margin-top:8px;">Open Telegram →</button>
+        <div class="uzs-hint">Telegram contact does not process or verify a payment by itself. Do not send your password, verification codes, or card PIN. Pro is not activated until an administrator confirms payment.</div>
+        <div style="font-size:.8rem;color:var(--muted);text-align:center;">Telegram: <a href="${PAYMENT_CONFIG.telegramSupport}" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:700;">${PAYMENT_CONFIG.telegramHandle}</a></div>
+      </div>`;
+    document.body.appendChild(modal);
+    modal.querySelector('#tg-payment-close').addEventListener('click',()=>modal.remove());
+    modal.addEventListener('click',e=>{if(e.target===modal)modal.remove()});
+    modal.querySelector('#tg-payment-continue').addEventListener('click',()=>{openTelegramPayment();modal.remove()});
+  };
+
+  // Retain legacy admin payment table compatibility without exposing old provider flows.
+  window.submitManualPayment=function(){openTelegramPayment()};
+  window.renderAdminPayments=window.renderAdminPayments||function(){
+    const tbody=document.getElementById('admin-payments-tbody');
+    if(tbody) tbody.innerHTML='<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px;">Payment requests are handled through Telegram. Confirm payment before granting Pro access.</td></tr>';
+  };
+  window.updatePaymentStatus=window.updatePaymentStatus||function(){notify('Confirm the payment with the student before changing their Pro access.','info')};
+  window.clearProcessedPayments=window.clearProcessedPayments||function(){notify('There are no locally stored Telegram payment requests to clear.','info')};
+})();
+</script>
 
 </body>
 </html>
