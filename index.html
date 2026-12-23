@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>IELTSFlow — Learn English from Beginner to Advanced</title>
-  <meta name="description" content="Modern, responsive IELTS-focused English learning platform with structured A1–C2 lessons, Pro Daily Plan, motivation streaks, and exact-design CD mock test viewer." />
+  <meta name="description" content="Modern, responsive IELTS-focused English learning platform with structured free A0–C2 English learning, adaptive practice, AI-assisted study and Pro IELTS mock examinations." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
@@ -23,22 +23,22 @@
       --r-pill: 999px;
       --tr: 200ms cubic-bezier(0.22, 1, 0.36, 1);
 
-      --bg: #faf6f0;
-      --surface: #fffdf9;
-      --surface-2: #f1e9dc;
-      --border: #e4d9c8;
-      --border-strong: #d0c0aa;
-      --text: #2b231b;
-      --muted: #5c4f41;
-      --faint: #7a6b5b;
+      --bg: #F5F5EF;
+      --surface: #FFFFFF;
+      --surface-2: #DCE9DC;
+      --border: #d8e2d8;
+      --border-strong: #b8cbbd;
+      --text: #18291f;
+      --muted: #526257;
+      --faint: #78877d;
 
-      --primary: #2d5a43;
-      --primary-hover: #214533;
-      --primary-soft: #e8f1eb;
-      --primary-border: #b6d2c1;
-      --accent-2: #4c8a68;
-      --primary-glow: rgba(45, 90, 67, 0.24);
-      --hero-bg: linear-gradient(135deg, #1d3d2e 0%, #2d5a43 58%, #477a60 100%);
+      --primary: #173D2B;
+      --primary-hover: #10291E;
+      --primary-soft: #DCE9DC;
+      --primary-border: #b8cdbd;
+      --accent-2: #B99A5B;
+      --primary-glow: rgba(23, 61, 43, 0.20);
+      --hero-bg: linear-gradient(135deg, #10291E 0%, #173D2B 64%, #315C43 100%);
 
       --sky: #3d7a5e;
       --sky-soft: #ecf5ef;
@@ -52,7 +52,7 @@
       --shadow-sm: 0 2px 10px rgba(43, 35, 27, 0.05);
       --shadow-md: 0 12px 32px rgba(43, 35, 27, 0.09);
       --shadow-lg: 0 24px 60px rgba(43, 35, 27, 0.14);
-      --nav-bg: rgba(250, 246, 240, 0.88);
+      --nav-bg: rgba(245, 245, 239, 0.90);
     }
 
     [data-theme="dark-green"] {
@@ -1772,6 +1772,9 @@
       </div>
 
       <nav class="nav-links" aria-label="Main navigation">
+        <button id="ifx-tutor-launcher" class="nav-link ifx-tutor-nav-link" type="button" aria-controls="ifx-tutor-panel" aria-expanded="false">
+          <span class="ifx-tutor-orb" aria-hidden="true">✧</span><span data-ifx-tutor-label>AI Tutor</span>
+        </button>
         <button class="nav-link active" data-route="home" onclick="navigate('home')" data-i18n="nav_home">Home</button>
         <button class="nav-link" data-route="lessons" onclick="navigate('lessons')" data-i18n="nav_lessons">Lessons</button>
         <button class="nav-link" data-route="practice" onclick="navigate('practice')" data-i18n="nav_practice">Practice Lab</button>
@@ -2347,7 +2350,7 @@
           <div class="grid-2">
             <details class="faq-item" open>
               <summary>Are the A1–C2 lessons really free?</summary>
-              <p>Yes! Core lessons across Beginner to Advanced are free. Upgrading to Pro unlocks the full Daily Plan, Motivation System, XP analytics, and Pro-only mock features.</p>
+              <p>Yes! Core lessons across Beginner to Advanced are free. Pro unlocks full mock examinations, advanced analytics and additional study tools.</p>
             </details>
             <details class="faq-item">
               <summary>Are uploaded HTML mocks modified in any way?</summary>
@@ -2603,7 +2606,7 @@
           <ul style="list-style:none;display:grid;gap:8px;color:var(--muted);font-size:0.9rem;margin-bottom:18px;">
             <li>✓ Access to free A1–C2 lessons & quizzes</li>
             <li>✓ Progress bars per level</li>
-            <li>✓ View & download public CD Mocks</li>
+            <li>✓ View mock catalogue (locked previews)</li>
             <li>✗ Pro Daily Study Plan & Calendar</li>
             <li>✗ Motivation System, XP Badges & Charts</li>
           </ul>
@@ -2637,7 +2640,7 @@
             <tr><td>Locked Advanced & Pro Exam Lessons</td><td>—</td><td>✓</td></tr>
             <tr><td>Daily Plan & Study Calendar</td><td>—</td><td>✓</td></tr>
             <tr><td>Streak Counter, Streak Freeze, XP & Badges</td><td>—</td><td>✓</td></tr>
-            <tr><td>CD Mock Viewer & Exact HTML Download</td><td>✓</td><td>✓</td></tr>
+            <tr><td>CD Mock Viewer & Exact HTML Download</td><td>🔒</td><td>✓</td></tr>
             <tr><td>Score & Band Results Tracker</td><td>—</td><td>✓</td></tr>
           </tbody>
         </table>
@@ -2739,7 +2742,7 @@
       <div class="section-head">
         <div>
           <h2 data-i18n="mocks_title">CD Mock Tests (Reading & Listening)</h2>
-          <p>Uploaded HTML mocks are stored and rendered 100% unchanged in a sandboxed iframe. Downloads return the exact original file.</p>
+          <p>The mock catalogue is visible to everyone. Full exam access and downloads are reserved for Pro members.</p>
         </div>
         <input type="search" id="mock-search" class="form-input" style="max-width:260px;border-radius:999px;" placeholder="Search by mock title or number..." />
       </div>
@@ -2784,8 +2787,8 @@
       </div>
 
       <div class="grid-3" style="margin-bottom:22px;">
-        <div class="card"><div style="color:var(--faint);font-size:0.8rem;font-weight:600;">TOTAL USERS</div><div style="font-size:1.8rem;font-weight:800;">124</div></div>
-        <div class="card"><div style="color:var(--faint);font-size:0.8rem;font-weight:600;">ACTIVE PRO</div><div style="font-size:1.8rem;font-weight:800;">38</div></div>
+        <div class="card"><div style="color:var(--faint);font-size:0.8rem;font-weight:600;">TOTAL USERS</div><div style="font-size:1.8rem;font-weight:800;">—</div></div>
+        <div class="card"><div style="color:var(--faint);font-size:0.8rem;font-weight:600;">ACTIVE PRO</div><div style="font-size:1.8rem;font-weight:800;">—</div></div>
         <div class="card"><div style="color:var(--faint);font-size:0.8rem;font-weight:600;">UPLOADED MOCKS</div><div style="font-size:1.8rem;font-weight:800;" id="admin-mock-count">0</div></div>
       </div>
 
@@ -2880,28 +2883,39 @@
         <button class="btn btn-primary btn-sm" onclick="downloadActiveMock()">Download HTML</button>
       </div>
     </div>
-    <iframe id="viewer-frame" class="viewer-frame" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" allow="autoplay; fullscreen"></iframe>
+    <!-- Uploaded HTML runs in an opaque sandbox origin: never combine allow-scripts with allow-same-origin. -->
+    <iframe id="viewer-frame" class="viewer-frame" sandbox="allow-scripts allow-forms" referrerpolicy="no-referrer" allow="autoplay; fullscreen"></iframe>
   </div>
 
   <!-- AUTH / ROLE SWITCHER MODAL -->
   <div class="modal-backdrop auth-backdrop" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
-    <div class="modal-card auth-card">
+    <div class="auth-shell">
+      <aside class="auth-visual" aria-label="IELTSFlow study workspace">
+        <div class="auth-visual-copy">
+          <span class="auth-visual-kicker">IELTSFLOW</span>
+          <h2>Build your future,<br>one practice at a time.</h2>
+          <p>Prepare smarter. Track your progress. Reach your target band.</p>
+        </div>
+      </aside>
+      <div class="modal-card auth-card">
       <button class="auth-close" type="button" aria-label="Close" onclick="closeAuthModal()">×</button>
       <div class="auth-mark" aria-hidden="true"><span></span><i></i><b></b></div>
       <h3 id="auth-modal-title">Welcome Back</h3>
       <p class="auth-subtitle">Sign in to continue</p>
       <div class="form-group auth-field">
         <label for="auth-email">Email address</label>
-        <div class="auth-input-wrap"><span class="auth-field-icon" aria-hidden="true">♙</span><input type="email" id="auth-email" class="form-input" placeholder="Email address" autocomplete="username" /></div>
+        <div class="auth-input-wrap"><span class="auth-field-icon" aria-hidden="true">✉</span><input type="email" id="auth-email" class="form-input" placeholder="Email address" autocomplete="username" /></div>
       </div>
       <div class="form-group auth-field">
         <label for="auth-password">Password</label>
         <div class="auth-input-wrap"><span class="auth-field-icon" aria-hidden="true">♙</span><input type="password" id="auth-password" class="form-input" placeholder="Password" autocomplete="current-password" /><button class="auth-eye" type="button" aria-label="Show password" onclick="(function(b){var i=document.getElementById('auth-password');i.type=i.type==='password'?'text':'password';b.textContent=i.type==='password'?'◉':'◎';})(this)">◉</button></div>
       </div>
       <div class="auth-options"><label class="auth-remember"><input type="checkbox" id="auth-remember" checked /> <span>Remember Me</span></label></div>
-      <button type="button" class="btn btn-primary auth-login-btn" onclick="loginWithRole('free')">Login <span aria-hidden="true">→</span></button>
+      <button type="button" class="btn btn-primary auth-login-btn" data-fb="signup">Create account <span aria-hidden="true">→</span></button>
       <div class="auth-divider"><span>OR CONTINUE WITH</span></div>
       <button type="button" class="btn btn-secondary auth-google-btn" onclick="loginWithRole('free')" aria-label="Continue with Google"><span class="google-g" aria-hidden="true">G</span><span>Continue with Google</span></button>
+      <p class="auth-terms">By creating an account, you agree to IELTSFlow's terms and privacy policy.</p>
+    </div>
     </div>
   </div>
 
@@ -2993,8 +3007,22 @@
       let timerRunning = false;
       let billing = 'monthly';
 
+      // Recover safely if browser storage is empty, corrupted, or not an object.
+      function readSavedState() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STATE_KEY) || '{}');
+          return saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {};
+        } catch (err) {
+          console.warn('[IELTSFlow] Saved local state was invalid; starting with defaults.', err);
+          return {};
+        }
+      }
+      const savedState = readSavedState();
+      // Never hydrate a privileged role from browser storage during initial render.
+      // A verified Firebase session must re-establish the role after auth state resolves.
+      delete savedState.role;
       const state = Object.assign({
-        role: 'visitor', // visitor | free | pro | admin
+        role: 'visitor', // Firebase is authoritative for privileged roles
         theme: 'white-chocolate',
         lang: 'en',
         completedLessons: [],
@@ -3007,7 +3035,7 @@
         mockResults: [],
         writingDraft: '',
         customVocab: []
-      }, JSON.parse(localStorage.getItem(STATE_KEY) || '{}'));
+      }, readSavedState());
 
       function saveState() { localStorage.setItem(STATE_KEY, JSON.stringify(state)); }
 
@@ -4097,6 +4125,21 @@
       document.getElementById('upload-listening-input').addEventListener('change', e => { handleMockFile(e.target.files[0], 'listening'); e.target.value = ''; });
       document.getElementById('mock-search').addEventListener('input', () => renderMocks());
 
+      function escapeMockText(value) {
+        return String(value == null ? '' : value).replace(/[&<>\"']/g, ch => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '\"':'&quot;', "'":'&#39;' }[ch]));
+      }
+
+      // IELTSFlow access policy: Academy remains free; full mock files are Pro-only.
+      // This is a client-side UX gate. Production access must also be enforced by a backend.
+      function hasMockAccess() {
+        return state.role === 'pro' || state.role === 'admin';
+      }
+
+      function promptMockProAccess() {
+        showToast('This IELTS mock is included with Pro. Upgrade to unlock full access.', 'info');
+        if (typeof navigate === 'function') navigate('pro');
+      }
+
       function renderMocks() {
         const q = (document.getElementById('mock-search').value || '').toLowerCase();
         const isAdmin = state.role === 'admin';
@@ -4117,14 +4160,16 @@
             <div class="mock-item">
               <div class="mock-item-head">
                 <div>
-                  <strong>${m.title}</strong>
-                  <div class="mock-file">${m.fileName} • ${m.uploadedAt}</div>
+                  <strong>${escapeMockText(m.title)}</strong>
+                  <div class="mock-file">${escapeMockText(m.fileName)} • ${escapeMockText(m.uploadedAt)}</div>
                 </div>
                 <span class="badge badge-blue">${sec.toUpperCase()}</span>
               </div>
               <div class="mock-actions">
-                ${m.fileName.toLowerCase().endsWith('.zip') ? '' : `<button class="btn btn-primary btn-sm" onclick="openMock('${m.id}')">Open</button>`}
-                <button class="btn btn-secondary btn-sm" onclick="downloadMock('${m.id}')">Download HTML</button>
+                ${hasMockAccess()
+                  ? `${m.fileName.toLowerCase().endsWith('.zip') ? '' : `<button class="btn btn-primary btn-sm" onclick="openMock('${m.id}')">Open</button>`}
+                     <button class="btn btn-secondary btn-sm" onclick="downloadMock('${m.id}')">${m.fileName.toLowerCase().endsWith('.zip') ? 'Download ZIP' : 'Download HTML'}</button>`
+                  : `<button class="btn btn-secondary btn-sm" onclick="promptMockProAccess()">🔒 Opens with Pro</button>`}
                 ${isAdmin ? `<button class="btn btn-danger btn-sm" style="margin-left:auto;" onclick="deleteMock('${m.id}')">Delete</button>` : ''}
               </div>
             </div>
@@ -4145,6 +4190,7 @@
       }
 
       window.openMock = function(id) {
+        if (!hasMockAccess()) return promptMockProAccess();
         const m = mocks.find(x => x.id === id);
         if (!m) return;
         activeMock = m;
@@ -4190,6 +4236,7 @@
       };
 
       window.downloadMock = function(id) {
+        if (!hasMockAccess()) return promptMockProAccess();
         const m = mocks.find(x => x.id === id);
         if (!m) return;
         const blob = new Blob([m.rawBytes], { type: m.mime });
@@ -7819,7 +7866,21 @@ window.IELTSFLOW_FIREBASE_OPTIONS = {
     import(BASE + 'firebase-functions.js')
   ]).then(function (m) { start(m[0], m[1], m[2], m[3]); })
     .catch(function (err) {
-      console.warn('[IELTSFlow] Firebase could not load - staying in local demo mode.', err);
+      console.error('[IELTSFlow] Firebase failed to load. Authentication is unavailable; admin features must remain locked.', err);
+      try {
+        var cached = JSON.parse(localStorage.getItem(STATE_KEY) || '{}');
+        if (cached && typeof cached === 'object') {
+          cached.role = 'visitor';
+          localStorage.setItem(STATE_KEY, JSON.stringify(cached));
+        }
+      } catch (_) {}
+      // Remove the local demo role switcher when Firebase cannot establish identity.
+      if (typeof origLogin === 'function') origLogin('visitor');
+      window.loginWithRole = function (role) {
+        if (role === 'visitor' && typeof origLogin === 'function') return origLogin('visitor');
+        toast('Secure sign-in is unavailable. Administrator and account access are locked.', 'error');
+      };
+      toast('Secure sign-in is unavailable right now. Please reload and try again.', 'error');
     });
 
   function start(A, Au, F, Fn) {
@@ -7845,8 +7906,10 @@ window.IELTSFLOW_FIREBASE_OPTIONS = {
 
     function buildUI() {
       if (!modal) return;
-      var intro = modal.querySelector('p');
-      if (intro) intro.textContent = 'Sign in to save your progress, XP and streak to your account and continue on any device.';
+      var intro = modal.querySelector('.auth-subtitle');
+      if (intro) intro.textContent = 'Create your free account and start preparing';
+      var heading = document.getElementById('auth-modal-title');
+      if (heading) heading.textContent = 'Create account';
       var demo = modal.querySelector('div[style*="border-top"]');
       if (demo) demo.style.display = 'none';           // demo role switcher is off when real login is on
 
@@ -7858,8 +7921,9 @@ window.IELTSFLOW_FIREBASE_OPTIONS = {
 
       var row = document.createElement('div');
       row.className = 'fb-row';
-      row.innerHTML = '<button type="button" class="fb-link" data-fb="signup">Create account</button>' +
-                      '<button type="button" class="fb-link" data-fb="reset">Forgot password?</button>';
+      row.innerHTML = '<span class="fb-switch-label">Already have an account?</span>' +
+                      '<button type="button" class="fb-link" data-fb="switch-mode">Log in</button>' +
+                      '<button type="button" class="fb-link fb-reset-link" data-fb="reset">Forgot password?</button>';
       var buttons = modal.querySelectorAll('.modal-card > button.btn');
       var last = buttons[buttons.length - 1];
       if (last) last.insertAdjacentElement('afterend', row);
@@ -7875,6 +7939,31 @@ window.IELTSFLOW_FIREBASE_OPTIONS = {
         '<button type="button" class="btn btn-secondary" data-fb="resend">Send the email again</button>' +
         '<button type="button" class="fb-link" data-fb="other">Use a different email</button>';
       modal.querySelector('.modal-card').appendChild(vb);
+    }
+
+    var authMode = 'signup';
+    function setAuthMode(mode) {
+      authMode = mode === 'login' ? 'login' : 'signup';
+      var heading = document.getElementById('auth-modal-title');
+      var intro = modal && modal.querySelector('.auth-subtitle');
+      var action = modal && modal.querySelector('[data-fb="signup"], [data-fb="login"]');
+      var switchLabel = modal && modal.querySelector('.fb-switch-label');
+      var switchButton = modal && modal.querySelector('[data-fb="switch-mode"]');
+      var terms = modal && modal.querySelector('.auth-terms');
+      var password = document.getElementById('auth-password');
+      if (heading) heading.textContent = authMode === 'login' ? 'Welcome back' : 'Create account';
+      if (intro) intro.textContent = authMode === 'login' ? 'Log in to continue your IELTS preparation' : 'Create your free account and start preparing';
+      if (action) {
+        action.setAttribute('data-fb', authMode === 'login' ? 'login' : 'signup');
+        var span = action.querySelector('span');
+        action.childNodes[0].nodeValue = authMode === 'login' ? 'Log in ' : 'Create account ';
+        if (span) span.textContent = '→';
+      }
+      if (switchLabel) switchLabel.textContent = authMode === 'login' ? 'New to IELTSFlow?' : 'Already have an account?';
+      if (switchButton) switchButton.textContent = authMode === 'login' ? 'Create account' : 'Log in';
+      if (password) password.autocomplete = authMode === 'login' ? 'current-password' : 'new-password';
+      if (terms) terms.style.display = authMode === 'login' ? 'none' : '';
+      setMsg('', '');
     }
 
     function friendly(e) {
@@ -7960,7 +8049,9 @@ window.IELTSFLOW_FIREBASE_OPTIONS = {
         if (!b) return;
         var fb = b.getAttribute('data-fb');
         var inline = b.getAttribute('onclick') || '';
+        if (fb === 'switch-mode') { e.preventDefault(); e.stopPropagation(); setAuthMode(authMode === 'signup' ? 'login' : 'signup'); return; }
         if (fb === 'signup') { e.preventDefault(); e.stopPropagation(); doSignup(); return; }
+        if (fb === 'login')  { e.preventDefault(); e.stopPropagation(); doEmailLogin(); return; }
         if (fb === 'reset')  { e.preventDefault(); e.stopPropagation(); doReset();  return; }
         if (fb === 'verified') { e.preventDefault(); e.stopPropagation(); checkVerified(true); return; }
         if (fb === 'resend')   { e.preventDefault(); e.stopPropagation(); resendVerify(); return; }
@@ -7971,7 +8062,7 @@ window.IELTSFLOW_FIREBASE_OPTIONS = {
         }
       }, true);
       var pw = document.getElementById('auth-password');
-      if (pw) pw.addEventListener('keydown', function (e) { if (e.key === 'Enter') doEmailLogin(); });
+      if (pw) pw.addEventListener('keydown', function (e) { if (e.key === 'Enter') { if (authMode === 'login') doEmailLogin(); else doSignup(); } });
     }
 
     /* ---------- role handling ---------- */
@@ -8313,6 +8404,12 @@ window.IELTSFLOW_FIREBASE_OPTIONS = {
     var origNav = window.navigate;
     if (origNav) {
       window.navigate = function (route) {
+        // Client-side guard is only a UX layer; Firestore Rules must enforce the same policy.
+        if (route === 'admin' && (!user || !ready || localRole() !== 'admin')) {
+          origNav.call(this, 'home');
+          toast('Administrator access requires a verified admin account.', 'error');
+          return;
+        }
         var out = origNav.apply(this, arguments);
         if (route === 'admin') loadAdmin();
         return out;
@@ -8598,6 +8695,127 @@ html:has(#auth-modal.open),body:has(#auth-modal.open){
 </style>
 
 
+
+
+<style id="ieltsflow-reference-registration-design">
+/* Registration-only visual refresh inspired by the supplied reference. */
+#auth-modal.auth-backdrop.open{
+  padding:clamp(12px,3vw,34px)!important;
+  background:linear-gradient(135deg,#dff2a7 0%,#c8e995 48%,#e9f6c9 100%)!important;
+}
+#auth-modal .auth-shell{
+  position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(340px,.98fr);
+  width:min(100%,1040px);height:min( min(78vh,570px), calc(100dvh - 48px));min-height:450px;
+  padding:10px;gap:0;overflow:hidden;border:5px solid #263b2d;border-radius:34px;
+  background:#263b2d;box-shadow:0 28px 70px rgba(34,65,39,.25),0 8px 18px rgba(34,65,39,.13);
+}
+#auth-modal .auth-visual{
+  position:relative;display:flex;align-items:flex-end;min-width:0;overflow:hidden;border-radius:23px 0 0 23px;
+  background-image:linear-gradient(180deg,rgba(8,35,20,.04) 18%,rgba(8,35,20,.16) 48%,rgba(8,35,20,.82) 100%),url("ieltsflow-registration-3d.webp");
+  background-size:cover;background-position:43% center;filter:saturate(1.06);
+}
+#auth-modal .auth-visual:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,rgba(208,241,158,.12),transparent 50%);}
+#auth-modal .auth-visual-copy{position:relative;z-index:1;padding:clamp(22px,4vw,48px);max-width:470px;color:#fff;text-align:left;text-shadow:0 2px 18px rgba(0,0,0,.18)}
+#auth-modal .auth-visual-kicker{display:inline-block;margin-bottom:13px;font-size:.7rem;font-weight:850;letter-spacing:.2em;color:#d9f7b1}
+#auth-modal .auth-visual-copy h2{margin:0 0 12px;font-size:clamp(1.65rem,3vw,2.55rem);line-height:1.06;letter-spacing:-.045em;color:#fff}
+#auth-modal .auth-visual-copy p{margin:0;max-width:340px;font-size:.9rem;line-height:1.55;letter-spacing:0;text-transform:none;color:rgba(255,255,255,.9)}
+#auth-modal .auth-card{
+  position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;
+  width:100%!important;max-width:none!important;max-height:none!important;height:100%!important;min-width:0;
+  overflow-y:auto!important;padding:clamp(22px,4vh,42px) clamp(22px,3.7vw,46px)!important;
+  border:0!important;border-radius:23px!important;background:#fff!important;color:#17271c!important;
+  box-shadow:none!important;text-align:left;transform:none!important;animation:none!important;
+}
+#auth-modal .auth-card:before,#auth-modal .auth-card:after{display:none!important}
+#auth-modal .auth-mark{width:48px!important;height:48px!important;margin:0 0 20px!important;border-radius:14px!important;background:#eff8e9!important;box-shadow:0 5px 15px rgba(50,104,55,.10)!important;transform:none!important}
+#auth-modal .auth-mark span,#auth-modal .auth-mark i,#auth-modal .auth-mark b{height:27px!important;width:14px!important}
+#auth-modal .auth-mark span{left:31%!important;top:25%!important}#auth-modal .auth-mark i{left:45%!important;top:16%!important}#auth-modal .auth-mark b{left:43%!important;top:51%!important}
+#auth-modal .auth-card h3{font-size:clamp(1.8rem,3.2vw,2.45rem)!important;line-height:1.08!important;letter-spacing:-.055em!important;color:#17271c!important;text-align:left;transform:none!important}
+#auth-modal .auth-subtitle{margin:9px 0 24px!important;font-size:.86rem!important;letter-spacing:0!important;text-transform:none!important;color:#758477!important;text-align:left;transform:none!important}
+#auth-modal .auth-field{margin-bottom:13px!important;transform:none!important}
+#auth-modal .auth-field label{display:block;margin:0 0 6px;font-size:.75rem;font-weight:700;color:#526456}
+#auth-modal .auth-input-wrap{min-height:49px!important;border:1px solid #e2e9e1!important;border-radius:14px!important;padding:0 13px!important;background:#fff!important;box-shadow:0 3px 12px rgba(40,70,45,.045)!important;transform:none!important}
+#auth-modal .auth-input-wrap:focus-within{border-color:#8bc95c!important;box-shadow:0 0 0 3px rgba(139,201,92,.16)!important}
+#auth-modal .auth-input-wrap .form-input{font-size:.88rem!important;color:#1c2b20!important}
+#auth-modal .auth-options{margin:5px 2px 16px!important;transform:none!important}
+#auth-modal .auth-login-btn{min-height:50px!important;width:100%;border:0!important;border-radius:14px!important;background:linear-gradient(100deg,#9bd75b,#83c94a)!important;color:#18331c!important;font-weight:800!important;box-shadow:0 8px 18px rgba(119,183,67,.22)!important;transform:none!important}
+#auth-modal .auth-login-btn:hover{filter:brightness(1.035);box-shadow:0 11px 22px rgba(119,183,67,.27)!important}
+#auth-modal .auth-login-btn span{width:29px!important;height:29px!important;background:rgba(255,255,255,.35)!important;color:#21452a!important}
+#auth-modal .auth-divider{margin:18px 0 13px!important;color:#879387!important;transform:none!important}
+#auth-modal .auth-google-btn{min-height:47px!important;width:100%;border:1px solid #e7eee5!important;border-radius:13px!important;background:#fff!important;color:#344638!important;box-shadow:0 4px 13px rgba(40,70,45,.06)!important;transform:none!important}
+#auth-modal .auth-card .fb-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px;margin:16px 0 0!important;transform:none!important}
+#auth-modal .auth-card .fb-switch-label{font-size:.77rem;color:#748176}
+#auth-modal .auth-card .fb-link{font-size:.78rem!important;color:#397d39!important}
+#auth-modal .auth-card .fb-reset-link{flex-basis:100%;text-align:center;margin-top:4px}
+#auth-modal .auth-card .fb-msg{min-height:18px;margin:8px 1px!important;font-size:.78rem}
+#auth-modal .auth-terms{margin:15px 0 0!important;font-size:.66rem!important;line-height:1.45!important;color:#8a968b!important;text-align:center;letter-spacing:0!important;text-transform:none!important}
+#auth-modal .auth-close{top:13px;right:13px;color:#657467!important;background:#f2f7ef!important;transform:none!important}
+@media(max-width:720px){
+  #auth-modal .auth-shell{grid-template-columns:1fr;width:min(100%,440px);height:auto;min-height:0;max-height:calc(100dvh - 24px);padding:7px;border-radius:27px;overflow-y:auto}
+  #auth-modal .auth-visual{min-height:145px;max-height:175px;border-radius:19px 19px 0 0;background-position:center 44%}
+  #auth-modal .auth-visual-copy{padding:17px 20px}
+  #auth-modal .auth-visual-kicker{margin-bottom:6px;font-size:.6rem}
+  #auth-modal .auth-visual-copy h2{font-size:1.35rem;margin-bottom:5px}
+  #auth-modal .auth-visual-copy p{font-size:.72rem;line-height:1.35}
+  #auth-modal .auth-card{height:auto!important;max-height:none!important;padding:20px 21px 18px!important;border-radius:0 0 19px 19px!important;overflow:visible!important}
+  #auth-modal .auth-mark{display:none}
+  #auth-modal .auth-subtitle{margin:6px 0 15px!important}
+  #auth-modal .auth-field{margin-bottom:9px!important}
+  #auth-modal .auth-input-wrap{min-height:44px!important}
+  #auth-modal .auth-login-btn{min-height:46px!important}
+  #auth-modal .auth-divider{margin:12px 0 9px!important}
+  #auth-modal .auth-google-btn{min-height:43px!important}
+  #auth-modal .auth-terms{margin-top:9px!important}
+}
+@media(max-height:650px) and (min-width:721px){
+  #auth-modal .auth-shell{height:calc(100dvh - 24px);min-height:0}
+  #auth-modal .auth-card{padding-top:16px!important;padding-bottom:16px!important}
+  #auth-modal .auth-mark{display:none}
+  #auth-modal .auth-subtitle{margin-bottom:12px!important}
+  #auth-modal .auth-field{margin-bottom:7px!important}
+  #auth-modal .auth-input-wrap{min-height:42px!important}
+}
+@media(prefers-reduced-motion:reduce){#auth-modal .auth-shell,#auth-modal .auth-card{animation:none!important;transition:none!important}}
+
+/* Keep registration and login in the exact same centered overlay; never create a page section. */
+#auth-modal.auth-backdrop.open{position:fixed!important;inset:0!important;overflow:hidden!important;overscroll-behavior:none!important}
+#auth-modal .auth-shell{height:min(78dvh,570px)!important;min-height:0!important;max-height:calc(100dvh - 32px)!important;overflow:hidden!important}
+#auth-modal .auth-card{overflow:hidden!important;overscroll-behavior:none!important}
+@media(max-width:720px){
+  #auth-modal.auth-backdrop.open{padding:10px!important}
+  #auth-modal .auth-shell{grid-template-columns:1fr!important;grid-template-rows:minmax(105px,24dvh) minmax(0,1fr)!important;width:min(100%,460px)!important;height:min(92dvh,690px)!important;max-height:calc(100dvh - 20px)!important;min-height:0!important;overflow:hidden!important;padding:6px!important;border-radius:25px!important}
+  #auth-modal .auth-visual{min-height:0!important;max-height:none!important;border-radius:18px 18px 0 0!important;background-position:center 43%!important}
+  #auth-modal .auth-visual-copy{padding:12px 17px!important}
+  #auth-modal .auth-visual-kicker{font-size:.56rem!important;margin-bottom:4px!important}
+  #auth-modal .auth-visual-copy h2{font-size:clamp(1.05rem,4.5vw,1.4rem)!important;margin:0 0 3px!important}
+  #auth-modal .auth-visual-copy p{font-size:.66rem!important;line-height:1.25!important}
+  #auth-modal .auth-card{height:100%!important;min-height:0!important;max-height:none!important;overflow:hidden!important;padding:clamp(12px,2.2dvh,20px) clamp(17px,5vw,24px)!important;border-radius:0 0 18px 18px!important;justify-content:center!important}
+  #auth-modal .auth-mark{display:none!important}
+  #auth-modal .auth-card h3{font-size:clamp(1.45rem,6vw,1.9rem)!important}
+  #auth-modal .auth-subtitle{margin:5px 0 12px!important;font-size:.76rem!important}
+  #auth-modal .auth-field{margin-bottom:8px!important}
+  #auth-modal .auth-field label{margin-bottom:4px!important;font-size:.68rem!important}
+  #auth-modal .auth-input-wrap{min-height:42px!important}
+  #auth-modal .auth-login-btn{min-height:44px!important}
+  #auth-modal .auth-divider{margin:9px 0 7px!important}
+  #auth-modal .auth-google-btn{min-height:40px!important}
+  #auth-modal .auth-terms{margin-top:7px!important;font-size:.59rem!important}
+  #auth-modal .auth-card .fb-row{margin-top:8px!important;gap:3px!important}
+  #auth-modal .auth-card .fb-reset-link{flex-basis:auto!important;margin:0 0 0 8px!important}
+}
+@media(max-height:620px){
+  #auth-modal .auth-shell{height:calc(100dvh - 20px)!important}
+  #auth-modal .auth-card{padding-top:10px!important;padding-bottom:10px!important}
+  #auth-modal .auth-subtitle{margin:4px 0 7px!important}
+  #auth-modal .auth-field{margin-bottom:5px!important}
+  #auth-modal .auth-input-wrap{min-height:38px!important}
+  #auth-modal .auth-login-btn{min-height:40px!important}
+  #auth-modal .auth-divider{margin:6px 0!important}
+  #auth-modal .auth-google-btn{min-height:37px!important}
+  #auth-modal .auth-terms{margin-top:5px!important}
+}
+</style>
+
 <!-- ============================================================
      IELTSFLOW TELEGRAM PAYMENT CONTACT (UZS)
      Manual payment confirmation: Telegram is the only payment contact.
@@ -8712,5 +8930,993 @@ html:has(#auth-modal.open),body:has(#auth-modal.open){
 })();
 </script>
 
+
+
+<style id="ifx-borderless-centered-auth">
+/* Borderless centered authentication card, matching the supplied login reference. */
+#auth-modal.auth-backdrop.open{
+  position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;
+  padding:18px!important;background:linear-gradient(135deg,#e5f4e9 0%,#dff1e5 52%,#eaf7ed 100%)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;perspective:none!important;
+}
+#auth-modal.auth-backdrop:before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(circle at 3% 10%,#fff 0 4.8%,rgba(116,180,137,.24) 5% 5.7%,transparent 5.9%),
+    radial-gradient(circle at 96% 72%,#fff 0 6.2%,rgba(116,180,137,.22) 6.4% 7.1%,transparent 7.3%),
+    radial-gradient(circle at 85% 7%,rgba(255,255,255,.96) 0 2.3%,rgba(116,180,137,.20) 2.5% 3.1%,transparent 3.3%),
+    radial-gradient(circle at 10% 91%,rgba(255,255,255,.96) 0 3.1%,rgba(116,180,137,.18) 3.3% 3.9%,transparent 4.1%);
+  animation:none!important;
+}
+#auth-modal.auth-backdrop:after{display:none!important}
+#auth-modal .auth-shell{
+  position:relative!important;z-index:1!important;display:block!important;isolation:auto!important;
+  width:min(100%,370px)!important;height:auto!important;min-height:0!important;max-height:calc(100dvh - 36px)!important;
+  padding:0!important;margin:0!important;overflow:visible!important;gap:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+#auth-modal .auth-visual{display:none!important}
+#auth-modal .auth-card{
+  position:relative!important;display:flex!important;flex-direction:column!important;justify-content:center!important;
+  width:100%!important;max-width:370px!important;height:auto!important;max-height:calc(100dvh - 36px)!important;
+  min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain!important;
+  padding:30px 27px 25px!important;margin:0!important;
+  border:0!important;border-radius:24px!important;background:rgba(255,255,255,.88)!important;
+  color:#172b20!important;text-align:center!important;
+  box-shadow:0 18px 48px rgba(48,91,61,.12),0 3px 12px rgba(48,91,61,.05)!important;
+  transform:none!important;animation:ifx-card-enter .42s ease-out both!important;
+}
+#auth-modal .auth-card:before,#auth-modal .auth-card:after{display:none!important}
+#auth-modal .auth-close{top:12px!important;right:12px!important;background:#f4f8f4!important;box-shadow:none!important}
+#auth-modal .auth-mark{width:76px!important;height:76px!important;margin:0 auto 13px!important;border-radius:50%!important;background:#f1f7f2!important;box-shadow:0 5px 16px rgba(52,93,64,.08)!important;transform:none!important}
+#auth-modal .auth-mark span,#auth-modal .auth-mark i,#auth-modal .auth-mark b{width:23px!important;height:44px!important}
+#auth-modal .auth-mark span{left:29%!important;top:25%!important}#auth-modal .auth-mark i{left:45%!important;top:16%!important}#auth-modal .auth-mark b{left:43%!important;top:51%!important}
+#auth-modal .auth-card h3{font-size:1.7rem!important;line-height:1.12!important;text-align:center!important;color:#14251c!important;transform:none!important}
+#auth-modal .auth-subtitle{margin:8px 0 19px!important;font-size:.67rem!important;line-height:1.55!important;letter-spacing:.19em!important;text-align:center!important;color:#87958a!important;transform:none!important}
+#auth-modal .auth-field{margin-bottom:11px!important;transform:none!important}
+#auth-modal .auth-field label{display:none!important}
+#auth-modal .auth-input-wrap{min-height:49px!important;padding:0 13px!important;border:0!important;border-radius:13px!important;background:#f1f5fb!important;box-shadow:inset 0 1px 2px rgba(48,68,92,.035),0 2px 7px rgba(40,64,48,.025)!important;transform:none!important}
+#auth-modal .auth-input-wrap:focus-within{border:0!important;box-shadow:0 0 0 2px rgba(110,176,119,.22)!important}
+#auth-modal .auth-input-wrap .form-input{color:#293b31!important}
+#auth-modal .auth-options{margin:8px 2px 14px!important;transform:none!important}
+#auth-modal .auth-login-btn{min-height:49px!important;border:0!important;border-radius:999px!important;background:linear-gradient(100deg,#21945d,#078b5a)!important;color:#fff!important;box-shadow:0 7px 15px rgba(20,130,83,.19)!important;transform:none!important}
+#auth-modal .auth-login-btn:hover{filter:brightness(1.04)!important;transform:translateY(-1px)!important}
+#auth-modal .auth-login-btn span{background:rgba(255,255,255,.17)!important}
+#auth-modal .auth-divider{margin:16px 0 12px!important;font-size:.59rem!important;letter-spacing:.2em!important;transform:none!important}
+#auth-modal .auth-google-btn{min-height:47px!important;border:0!important;border-radius:13px!important;background:#f2f5fb!important;box-shadow:none!important;transform:none!important}
+#auth-modal .auth-card .fb-row{margin:13px 0 0!important;transform:none!important}
+#auth-modal .auth-card .fb-link{color:#26784b!important}
+#auth-modal .auth-card .fb-msg,#auth-modal .auth-card .fb-verify-box{transform:none!important}
+#auth-modal .auth-terms{margin:13px 0 0!important;text-align:center!important;color:#87958a!important}
+@media(max-width:480px){
+  #auth-modal.auth-backdrop.open{padding:14px!important}
+  #auth-modal .auth-shell{width:min(100%,370px)!important;max-height:calc(100dvh - 28px)!important}
+  #auth-modal .auth-card{max-height:calc(100dvh - 28px)!important;padding:25px 21px 21px!important;border-radius:21px!important}
+  #auth-modal .auth-mark{width:66px!important;height:66px!important;margin-bottom:10px!important}
+  #auth-modal .auth-card h3{font-size:1.55rem!important}
+  #auth-modal .auth-subtitle{margin:6px 0 14px!important}
+}
+@media(prefers-reduced-motion:reduce){#auth-modal .auth-card{animation:none!important}}
+</style>
+
+
+<style id="ieltsflow-reference-split-auth">
+/* Authentication modal: recreate the supplied split illustration + white form layout. */
+#auth-modal.auth-backdrop.open{
+  position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;
+  padding:24px!important;box-sizing:border-box!important;
+  background:linear-gradient(135deg,#e7f5d4 0%,#d9efcf 48%,#eaf6df 100%)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;perspective:none!important;
+}
+#auth-modal.auth-backdrop:before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(circle at 7% 12%,rgba(255,255,255,.72),transparent 23%),radial-gradient(circle at 91% 84%,rgba(176,218,157,.25),transparent 27%);
+}
+#auth-modal.auth-backdrop:after{display:none!important}
+#auth-modal .auth-shell{
+  position:relative!important;z-index:1!important;isolation:isolate!important;
+  display:grid!important;grid-template-columns:1fr 1fr!important;align-items:stretch!important;
+  width:min(100%,920px)!important;height:min( min(68vh,560px), calc(100dvh - 48px))!important;
+  min-height:390px!important;max-height:calc(100dvh - 48px)!important;
+  padding:0!important;margin:0!important;gap:0!important;overflow:hidden!important;
+  border:0!important;border-radius:27px!important;background:#fff!important;
+  box-shadow:0 25px 65px rgba(44,86,46,.18),0 5px 16px rgba(44,86,46,.08)!important;
+}
+#auth-modal .auth-visual{
+  display:block!important;position:relative!important;min-width:0!important;min-height:0!important;
+  overflow:hidden!important;border-radius:0!important;filter:none!important;
+  background-color:#c8e8ad!important;
+  background-image:url("ieltsflow-registration-3d.webp")!important;
+  background-size:cover!important;background-position:48% center!important;
+}
+#auth-modal .auth-visual:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(26,76,34,.04),transparent 55%)!important}
+#auth-modal .auth-visual-copy{display:none!important}
+#auth-modal .auth-card{
+  position:relative!important;align-self:stretch!important;display:flex!important;flex-direction:column!important;
+  justify-content:center!important;align-items:stretch!important;box-sizing:border-box!important;
+  width:100%!important;max-width:none!important;height:100%!important;max-height:none!important;min-width:0!important;min-height:0!important;
+  overflow:hidden!important;overscroll-behavior:none!important;
+  padding:clamp(24px,4.2vw,48px) clamp(25px,4.2vw,52px)!important;margin:0!important;
+  border:0!important;border-radius:0!important;background:#fff!important;color:#1d2d22!important;
+  box-shadow:none!important;text-align:center!important;transform:none!important;animation:none!important;
+}
+#auth-modal .auth-card:before,#auth-modal .auth-card:after{display:none!important}
+#auth-modal .auth-close{top:13px!important;right:13px!important;width:27px!important;height:27px!important;background:#f6f8f4!important;color:#657467!important;box-shadow:none!important}
+#auth-modal .auth-mark{width:46px!important;height:46px!important;margin:0 auto 12px!important;border-radius:13px!important;background:#f1f7ec!important;box-shadow:0 4px 12px rgba(52,93,64,.08)!important;transform:none!important}
+#auth-modal .auth-mark span,#auth-modal .auth-mark i,#auth-modal .auth-mark b{width:14px!important;height:27px!important}
+#auth-modal .auth-mark span{left:31%!important;top:25%!important}#auth-modal .auth-mark i{left:45%!important;top:16%!important}#auth-modal .auth-mark b{left:43%!important;top:51%!important}
+#auth-modal .auth-card h3{font-size:clamp(1.65rem,2.5vw,2.15rem)!important;line-height:1.08!important;letter-spacing:-.045em!important;text-align:center!important;color:#18251d!important;margin:0!important;transform:none!important}
+#auth-modal .auth-subtitle{margin:8px 0 19px!important;font-size:.69rem!important;line-height:1.5!important;letter-spacing:.17em!important;text-transform:uppercase!important;text-align:center!important;color:#8a968d!important;transform:none!important}
+#auth-modal .auth-field{margin-bottom:10px!important;text-align:left!important;transform:none!important}
+#auth-modal .auth-field label{display:none!important}
+#auth-modal .auth-input-wrap{min-height:43px!important;padding:0 13px!important;border:1px solid #e8eee6!important;border-radius:999px!important;background:#fff!important;box-shadow:0 2px 8px rgba(37,65,43,.055)!important;transform:none!important}
+#auth-modal .auth-input-wrap:focus-within{border-color:#a9d68a!important;box-shadow:0 0 0 3px rgba(139,201,92,.14)!important}
+#auth-modal .auth-field-icon{font-size:16px!important;color:#6b866e!important;width:18px!important}
+#auth-modal .auth-input-wrap .form-input{font-size:.82rem!important;color:#26372a!important}
+#auth-modal .auth-input-wrap .form-input::placeholder{color:#9aa49b!important}
+#auth-modal .auth-eye{font-size:16px!important;color:#738477!important}
+#auth-modal .auth-options{margin:5px 2px 12px!important;font-size:.72rem!important;transform:none!important}
+#auth-modal .auth-remember input{accent-color:#91cd57!important}
+#auth-modal .auth-login-btn{min-height:44px!important;width:100%!important;border:0!important;border-radius:999px!important;background:linear-gradient(100deg,#a4d95f,#8bce4c)!important;color:#244024!important;font-size:.88rem!important;font-weight:800!important;box-shadow:0 6px 14px rgba(119,183,67,.20)!important;transform:none!important}
+#auth-modal .auth-login-btn:hover{filter:brightness(1.035)!important;transform:translateY(-1px)!important}
+#auth-modal .auth-login-btn span{width:27px!important;height:27px!important;background:rgba(255,255,255,.32)!important;color:#34532d!important}
+#auth-modal .auth-divider{margin:13px 0 10px!important;font-size:.58rem!important;letter-spacing:.12em!important;color:#879387!important;transform:none!important}
+#auth-modal .auth-google-btn{min-height:42px!important;width:100%!important;border:1px solid #edf1eb!important;border-radius:999px!important;background:#f8faf7!important;color:#405044!important;box-shadow:0 2px 7px rgba(40,70,45,.045)!important;transform:none!important;font-size:.78rem!important}
+#auth-modal .auth-card .fb-row{order:9!important;display:flex!important;align-items:center!important;justify-content:center!important;flex-wrap:wrap!important;gap:4px!important;margin:13px 0 0!important;transform:none!important}
+#auth-modal .auth-card .fb-switch-label{font-size:.72rem!important;color:#788579!important}
+#auth-modal .auth-card .fb-link{font-size:.74rem!important;color:#568b3d!important;padding:2px!important}
+#auth-modal .auth-card .fb-reset-link{flex-basis:100%!important;text-align:center!important;margin-top:3px!important}
+#auth-modal .auth-card .fb-msg{min-height:15px!important;margin:6px 1px!important;font-size:.7rem!important;transform:none!important}
+#auth-modal .auth-card .fb-verify-box{transform:none!important}
+#auth-modal .auth-terms{order:8!important;margin:11px 0 0!important;font-size:.59rem!important;line-height:1.45!important;color:#8a968b!important;text-align:center!important;letter-spacing:0!important;text-transform:none!important}
+@media(max-width:700px){
+  #auth-modal.auth-backdrop.open{padding:14px!important}
+  #auth-modal .auth-shell{grid-template-columns:1fr!important;grid-template-rows:minmax(125px,31dvh) minmax(0,1fr)!important;width:min(100%,430px)!important;height:min(92dvh,650px)!important;min-height:0!important;max-height:calc(100dvh - 28px)!important;border-radius:23px!important}
+  #auth-modal .auth-visual{background-position:center 44%!important}
+  #auth-modal .auth-card{height:100%!important;max-height:none!important;padding:16px 24px 17px!important;overflow:hidden!important;justify-content:center!important}
+  #auth-modal .auth-mark{width:38px!important;height:38px!important;margin-bottom:7px!important}
+  #auth-modal .auth-mark span,#auth-modal .auth-mark i,#auth-modal .auth-mark b{width:11px!important;height:22px!important}
+  #auth-modal .auth-card h3{font-size:1.48rem!important}
+  #auth-modal .auth-subtitle{margin:5px 0 11px!important;font-size:.59rem!important}
+  #auth-modal .auth-field{margin-bottom:7px!important}
+  #auth-modal .auth-input-wrap{min-height:39px!important}
+  #auth-modal .auth-options{margin:3px 2px 8px!important}
+  #auth-modal .auth-login-btn{min-height:40px!important}
+  #auth-modal .auth-divider{margin:9px 0 7px!important}
+  #auth-modal .auth-google-btn{min-height:38px!important}
+  #auth-modal .auth-terms{margin-top:7px!important;font-size:.54rem!important}
+  #auth-modal .auth-card .fb-row{margin-top:7px!important}
+}
+@media(max-height:560px) and (min-width:701px){
+  #auth-modal .auth-shell{height:calc(100dvh - 30px)!important;min-height:0!important}
+  #auth-modal .auth-card{padding-top:13px!important;padding-bottom:13px!important}
+  #auth-modal .auth-mark{display:none!important}
+  #auth-modal .auth-subtitle{margin-bottom:10px!important}
+  #auth-modal .auth-field{margin-bottom:6px!important}
+  #auth-modal .auth-input-wrap{min-height:38px!important}
+  #auth-modal .auth-login-btn{min-height:39px!important}
+  #auth-modal .auth-divider{margin:8px 0 6px!important}
+  #auth-modal .auth-google-btn{min-height:37px!important}
+}
+@media(prefers-reduced-motion:reduce){#auth-modal .auth-card,#auth-modal .auth-shell{animation:none!important;transition:none!important}}
+</style>
+
+
+<style id="ieltsflow-ai-tutor-stickers">
+/* IELTSFlow AI Tutor + mixed 3D / premium illustrated sticker system */
+.ifx-sticker-ambient{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.ifx-sticker{position:absolute;display:grid;place-items:center;user-select:none;filter:drop-shadow(0 10px 12px rgba(20,48,31,.16));animation:ifxStickerFloat 7s ease-in-out infinite}
+.ifx-sticker span{display:grid;place-items:center;width:54px;height:54px;border:1px solid rgba(255,255,255,.75);border-radius:19px;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(225,239,222,.82));box-shadow:inset 2px 2px 5px rgba(255,255,255,.9),inset -3px -4px 8px rgba(40,78,48,.12),0 9px 20px rgba(20,48,31,.12);font-size:29px;transform:rotate(-9deg)}
+.ifx-sticker.illustrated span{width:48px;height:48px;border:1.5px solid rgba(185,154,91,.55);border-radius:50% 44% 48% 42%;background:linear-gradient(145deg,rgba(255,252,241,.96),rgba(238,231,207,.88));box-shadow:0 7px 17px rgba(115,91,45,.12);font-size:24px;transform:rotate(8deg)}
+.ifx-sticker.s1{left:18px;top:30%;animation-delay:-1.5s}.ifx-sticker.s2{right:22px;top:22%;animation-delay:-3s}.ifx-sticker.s3{right:28px;bottom:19%;animation-delay:-4.5s}.ifx-sticker.s4{left:24px;bottom:15%;animation-delay:-2s}
+@keyframes ifxStickerFloat{0%,100%{translate:0 0;rotate:-2deg}50%{translate:0 -10px;rotate:3deg}}
+/* Small sticker-like accents on major learning surfaces */
+html body :is(#view-home .ed-dispatch-card,#view-lessons .card,#view-practice .card,#view-pro .card,#view-mocks .card,#view-admin .card){position:relative;isolation:isolate}
+html body :is(#view-lessons .card,#view-practice .card,#view-pro .card,#view-mocks .card,#view-admin .card):nth-child(odd)::after{content:'✦';position:absolute;right:15px;top:11px;color:var(--accent-2);font-size:15px;opacity:.72;pointer-events:none;text-shadow:0 2px 6px rgba(185,154,91,.25)}
+#view-home .ed-hero-halo::after{content:'✦  ✎';position:absolute;right:clamp(18px,5vw,68px);top:18px;color:#d9c18c;font-size:clamp(18px,2vw,25px);letter-spacing:12px;opacity:.85;pointer-events:none}
+/* Floating tutor launcher */
+#ifx-tutor-launcher{position:fixed;right:24px;bottom:24px;z-index:120;display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:9px 17px 9px 10px;background:linear-gradient(135deg,#173d2b,#2f6848 72%,#b99a5b);color:#fff;box-shadow:0 13px 34px rgba(18,54,34,.32),inset 0 1px 0 rgba(255,255,255,.25);font-weight:800;letter-spacing:.01em;transition:transform .2s,box-shadow .2s}
+#ifx-tutor-launcher:hover{transform:translateY(-3px);box-shadow:0 17px 38px rgba(18,54,34,.38)}
+#ifx-tutor-launcher .ifx-tutor-orb{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(145deg,#fff8e9,#e9d8a9);color:#23452e;font-size:21px;box-shadow:inset 0 2px 4px #fff,0 3px 8px rgba(0,0,0,.15)}
+#ifx-tutor-launcher .ifx-tutor-pulse{position:absolute;left:10px;top:9px;width:38px;height:38px;border:1px solid rgba(255,255,255,.65);border-radius:50%;animation:ifxTutorPulse 2.5s ease-out infinite}
+@keyframes ifxTutorPulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.7);opacity:0}}
+/* Tutor panel */
+#ifx-tutor-panel{position:fixed;right:24px;bottom:88px;z-index:121;width:min(390px,calc(100vw - 28px));height:min(590px,calc(100dvh - 120px));display:none;flex-direction:column;overflow:hidden;border:1px solid var(--border);border-radius:23px;background:var(--surface);color:var(--text);box-shadow:0 24px 70px rgba(8,27,16,.28);transform-origin:bottom right}
+#ifx-tutor-panel.open{display:flex;animation:ifxTutorIn .22s ease-out}
+@keyframes ifxTutorIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.ifx-tutor-head{display:flex;align-items:center;gap:11px;padding:16px 17px;background:linear-gradient(120deg,#173d2b,#285a3e);color:#fff}
+.ifx-tutor-avatar{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#fff7e4,#e5d09b);color:#23452e;font-size:23px;box-shadow:inset 0 2px 5px #fff,0 4px 10px rgba(0,0,0,.16)}
+.ifx-tutor-head-copy{min-width:0;flex:1}.ifx-tutor-head-copy strong{display:block;font-size:.96rem}.ifx-tutor-head-copy small{display:block;color:#d9e9dc;font-size:.72rem;margin-top:2px}
+.ifx-tutor-close{width:32px;height:32px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:white;font-size:20px}
+.ifx-tutor-context{padding:8px 15px;background:var(--surface-2);color:var(--muted);font-size:.72rem;border-bottom:1px solid var(--border)}
+#ifx-tutor-messages{flex:1;min-height:0;overflow:auto;padding:15px;display:flex;flex-direction:column;gap:11px;overscroll-behavior:contain}
+.ifx-tutor-msg{max-width:88%;padding:11px 13px;border-radius:15px;font-size:.83rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.ifx-tutor-msg.bot{align-self:flex-start;background:var(--surface-2);border:1px solid var(--border);border-top-left-radius:5px}
+.ifx-tutor-msg.user{align-self:flex-end;background:var(--primary);color:#fff;border-top-right-radius:5px}
+.ifx-tutor-msg .ifx-msg-label{display:block;margin-bottom:4px;font-size:.65rem;font-weight:800;opacity:.7;letter-spacing:.06em;text-transform:uppercase}
+.ifx-tutor-suggestions{display:flex;gap:7px;flex-wrap:wrap;padding:0 14px 10px}
+.ifx-tutor-suggestions button{border:1px solid var(--primary-border);border-radius:999px;background:var(--primary-soft);color:var(--primary);padding:7px 10px;font-size:.7rem;font-weight:700}
+.ifx-tutor-compose{display:flex;gap:8px;padding:12px;border-top:1px solid var(--border);background:var(--surface)}
+#ifx-tutor-input{min-width:0;flex:1;resize:none;max-height:90px;border:1px solid var(--border);border-radius:14px;background:var(--bg);color:var(--text);padding:10px 12px;font:inherit;font-size:.82rem;outline:none}
+#ifx-tutor-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-glow)}
+#ifx-tutor-send{width:42px;flex:0 0 42px;border:0;border-radius:13px;background:var(--primary);color:#fff;font-size:19px;font-weight:800}
+#ifx-tutor-send:disabled{opacity:.45;cursor:not-allowed}
+.ifx-tutor-footnote{padding:0 14px 10px;color:var(--faint);font-size:.64rem;line-height:1.35}
+@media(max-width:700px){.ifx-sticker-ambient{opacity:.65}.ifx-sticker span{width:43px;height:43px;font-size:23px;border-radius:15px}.ifx-sticker.illustrated span{width:39px;height:39px;font-size:20px}.ifx-sticker.s1{left:5px;top:26%}.ifx-sticker.s2{right:5px;top:19%}.ifx-sticker.s3{right:7px;bottom:17%}.ifx-sticker.s4{left:5px;bottom:13%}#ifx-tutor-launcher{right:13px;bottom:13px;padding:7px 13px 7px 8px;font-size:.82rem}#ifx-tutor-launcher .ifx-tutor-orb,#ifx-tutor-launcher .ifx-tutor-pulse{width:34px;height:34px}#ifx-tutor-panel{right:8px;bottom:70px;width:calc(100vw - 16px);height:min(590px,calc(100dvh - 88px));border-radius:19px}}
+@media(max-width:380px){.ifx-sticker.s1,.ifx-sticker.s4{display:none}#ifx-tutor-launcher{font-size:.76rem}}
+@media(prefers-reduced-motion:reduce){.ifx-sticker,.ifx-tutor-launcher .ifx-tutor-pulse,#ifx-tutor-panel.open{animation:none!important}.ifx-sticker{translate:none!important}}
+/* Section navigation stickers: each button carries a matching tactile 3D/illustrated icon. */
+.nav-link[data-route]{position:relative;display:inline-flex;align-items:center;gap:8px}
+.nav-link[data-route]::before{content:"";display:inline-grid;place-items:center;width:29px;height:29px;flex:0 0 29px;border:1px solid rgba(255,255,255,.8);border-radius:10px;background:linear-gradient(145deg,#fffdf5,#e5efdf);box-shadow:inset 1px 1px 3px #fff,0 3px 8px rgba(26,61,37,.13);font-size:16px;line-height:1;transform:rotate(-5deg);transition:transform .2s,box-shadow .2s}
+.nav-link[data-route="home"]::before{content:"🏡"}.nav-link[data-route="lessons"]::before{content:"📚"}.nav-link[data-route="practice"]::before{content:"✍️"}.nav-link[data-route="mocks"]::before{content:"🖥️"}.nav-link[data-route="pro"]::before{content:"🏆"}.nav-link[data-route="admin"]::before{content:"🛡️"}
+.nav-link[data-route]:hover::before,.nav-link[data-route].active::before{transform:translateY(-2px) rotate(4deg) scale(1.06);box-shadow:inset 1px 1px 3px #fff,0 5px 12px rgba(26,61,37,.2)}
+.mob-nav-btn{min-width:55px;position:relative}
+.mob-nav-btn span.ico{display:grid;place-items:center;width:34px;height:32px;margin-bottom:2px;border:1px solid rgba(255,255,255,.82);border-radius:11px;background:linear-gradient(145deg,#fffdf6,#e5efdf);box-shadow:inset 1px 1px 3px #fff,0 3px 8px rgba(26,61,37,.12);font-size:19px;line-height:1;transform:rotate(-4deg)}
+.mob-nav-btn.active span.ico{background:linear-gradient(145deg,#fff8e8,#e5d7ae);box-shadow:inset 1px 1px 3px #fff,0 4px 11px rgba(185,154,91,.22);transform:translateY(-2px) rotate(3deg)}
+.ifx-tutor-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:12px 14px 8px;border-bottom:1px solid var(--border);background:var(--surface)}
+.ifx-tutor-tools button{display:flex;align-items:center;gap:7px;min-width:0;text-align:left;border:1px solid var(--border);border-radius:12px;background:var(--surface-2);color:var(--text);padding:8px 9px;font-size:.72rem;font-weight:750;transition:transform .18s,border-color .18s}
+.ifx-tutor-tools button:hover{transform:translateY(-2px);border-color:var(--primary)}
+.ifx-tutor-tools button span{display:grid;place-items:center;width:27px;height:27px;flex:0 0 27px;border-radius:9px;background:linear-gradient(145deg,#fff9e9,#e8dfc5);box-shadow:0 2px 5px rgba(30,55,35,.1);font-size:16px}
+#ifx-tutor-panel{height:min(700px,calc(100dvh - 112px))}
+#ifx-tutor-messages{scroll-behavior:smooth}
+.ifx-tutor-msg.bot{max-width:94%}
+.ifx-tutor-msg.bot .ifx-msg-label{color:var(--primary)}
+@media(max-width:700px){.nav-link[data-route]::before{display:none}.ifx-tutor-tools{gap:6px;padding:10px}.ifx-tutor-tools button{font-size:.68rem;padding:7px}.mob-nav-btn{padding:5px 6px}.mob-nav-btn span.ico{width:31px;height:29px}}
+</style>
+
+<aside id="ifx-tutor-panel" aria-label="IELTSFlow AI Tutor" aria-hidden="true">
+  <div class="ifx-tutor-head">
+    <div class="ifx-tutor-avatar" aria-hidden="true">✧</div>
+    <div class="ifx-tutor-head-copy"><strong>IELTSFlow Tutor</strong><small id="ifx-tutor-status">Your study companion · Online</small></div>
+    <button class="ifx-tutor-close" id="ifx-tutor-close" type="button" aria-label="Close tutor">×</button>
+  </div>
+  <div class="ifx-tutor-context" id="ifx-tutor-context">Current section: Home</div>
+  <div id="ifx-tutor-messages" aria-live="polite" aria-relevant="additions"></div>
+  <div class="ifx-tutor-tools" aria-label="Tutor learning modes">
+    <button type="button" data-ifx-prompt="Explain the current section step by step, with simple examples and a short check question."><span>🧠</span> Explain</button>
+    <button type="button" data-ifx-prompt="Start an interactive English practice session. Ask me one question at a time, wait for my answer, then correct and explain it."><span>✍️</span> Practice</button>
+    <button type="button" data-ifx-prompt="Act as my IELTS coach. Ask my target band and exam date if unknown, then make a practical study plan and coach me step by step."><span>🎯</span> IELTS Coach</button>
+    <button type="button" data-ifx-prompt="I want detailed feedback on my English writing. Ask me to paste my text, then review task response, coherence, vocabulary and grammar, explain corrections and give an improved example."><span>📝</span> Writing Review</button>
+    <button type="button" data-ifx-prompt="Help me improve my English speaking. Give me an IELTS-style speaking question, wait for my answer, then give feedback on fluency, vocabulary, grammar and pronunciation limits."><span>🎙️</span> Speaking</button>
+    <button type="button" data-ifx-prompt="Help me find my English level from A0 to C2. Give me a short adaptive placement quiz one question at a time and explain my result is only an estimate."><span>📈</span> Level Check</button>
+  </div>
+  <div class="ifx-tutor-suggestions" id="ifx-tutor-suggestions">
+    <button type="button" data-ifx-prompt="Teach me five useful English words for my level, with examples and a mini quiz.">Vocabulary</button>
+    <button type="button" data-ifx-prompt="Teach me one useful grammar point with examples, then quiz me.">Grammar</button>
+    <button type="button" data-ifx-prompt="Give me a Reading or Listening strategy and a short practice task.">Reading / Listening</button>
+  </div>
+  <form class="ifx-tutor-compose" id="ifx-tutor-form">
+    <textarea id="ifx-tutor-input" rows="1" maxlength="1200" placeholder="Ask your English question…" aria-label="Your question"></textarea>
+    <button id="ifx-tutor-send" type="submit" aria-label="Send message">➤</button>
+  </form>
+  <div class="ifx-tutor-footnote" id="ifx-tutor-footnote">Study coach mode · Connect a secure AI service for live, personalised AI conversations.</div>
+</aside>
+<script id="ieltsflow-ai-tutor-script">
+(() => {
+  'use strict';
+  const panel = document.getElementById('ifx-tutor-panel');
+  const launcher = document.getElementById('ifx-tutor-launcher');
+  const close = document.getElementById('ifx-tutor-close');
+  const messages = document.getElementById('ifx-tutor-messages');
+  const form = document.getElementById('ifx-tutor-form');
+  const input = document.getElementById('ifx-tutor-input');
+  const send = document.getElementById('ifx-tutor-send');
+  const contextEl = document.getElementById('ifx-tutor-context');
+  const statusEl = document.getElementById('ifx-tutor-status');
+  const footnote = document.getElementById('ifx-tutor-footnote');
+  if (!panel || !launcher || !form) return;
+
+  // Set this to your own authenticated server endpoint. Never put an AI provider key in this HTML file.
+  window.IELTSFLOW_AI_TUTOR_ENDPOINT = window.IELTSFLOW_AI_TUTOR_ENDPOINT || '';
+  const lang = () => document.getElementById('lang-select')?.value || 'en';
+  const langName = () => ({en:'English',uz:'Uzbek',ru:'Russian'}[lang()] || 'English');
+  const sectionName = () => {
+    const active = document.querySelector('.view.active');
+    if (!active) return 'the current page';
+    const id = (active.id || '').replace(/^view-/, '');
+    const names = {home:'Home',lessons:'English Academy / Lessons',practice:'Practice Lab',mocks:'IELTS Mock Tests',pro:'Pro',admin:'Admin dashboard'};
+    const heading = active.querySelector('h1,h2,h3');
+    return names[id] || (heading?.textContent?.trim().slice(0,90)) || id || 'the current page';
+  };
+  const open = () => {
+    panel.classList.add('open'); panel.setAttribute('aria-hidden','false');
+    launcher.setAttribute('aria-expanded','true'); updateContext(); input.focus();
+    if (!messages.children.length) addMessage('bot', welcomeText());
+  };
+  const shut = () => { panel.classList.remove('open'); panel.setAttribute('aria-hidden','true'); launcher.setAttribute('aria-expanded','false'); };
+  const updateContext = () => { contextEl.textContent = ({en:'Current section: ',uz:'Joriy bo‘lim: ',ru:'Текущий раздел: '}[lang()] || 'Current section: ') + sectionName(); };
+  function welcomeText(){
+    return ({
+      en:`Hello! I’m your IELTSFlow study companion. I can help you understand ${sectionName()}, practise English, and plan your IELTS preparation. What would you like to work on?`,
+      uz:`Salom! Men IELTSFlow o‘quv yordamchisiman. ${sectionName()} bo‘limini tushunish, ingliz tilini mashq qilish va IELTS tayyorgarligini rejalashtirishda yordam beraman. Nimadan boshlaymiz?`,
+      ru:`Здравствуйте! Я ваш учебный помощник IELTSFlow. Я помогу разобраться в разделе «${sectionName()}», практиковать английский и планировать подготовку к IELTS. С чего начнём?`
+    })[lang()] || `Hello! I can help you study on ${sectionName()}.`;
+  }
+  function addMessage(role, text){
+    const node = document.createElement('div'); node.className = 'ifx-tutor-msg ' + role;
+    const label = document.createElement('span'); label.className = 'ifx-msg-label'; label.textContent = role === 'bot' ? 'IELTSFlow Tutor' : ({en:'You',uz:'Siz',ru:'Вы'}[lang()] || 'You');
+    const body = document.createElement('span'); body.textContent = text;
+    node.append(label, body); messages.appendChild(node); messages.scrollTop = messages.scrollHeight;
+  }
+  function localGuidance(question){
+    const q = question.toLowerCase();
+    const L = lang();
+    const isUz = L === 'uz', isRu = L === 'ru';
+    const say = (en,uz,ru) => isUz ? uz : isRu ? ru : en;
+    const page = sectionName();
+    if (/writing|essay|task 1|task 2|письм|yozuv|insho/.test(q)) return say(
+      `WRITING COACH\n\nLet’s work like this:\n1. Identify the task type and answer every part of the prompt.\n2. Plan a clear position or overview before writing.\n3. Organise ideas into logical paragraphs with one main purpose each.\n4. Support claims with specific explanations or examples.\n5. Check grammar, word choice, repetition and punctuation.\n\nFor IELTS Task 2, a useful structure is: introduction, two focused body paragraphs, and conclusion. This is a planning aid, not a guaranteed band score.\n\nPaste your essay and the exact question. I’ll give criterion-based practice feedback, explain recurring errors, and show suggested revisions.`,
+      `WRITING COACH\n\nQuyidagicha ishlaymiz:\n1. Topshiriq turini aniqlang va savolning barcha qismlariga javob bering.\n2. Yozishdan oldin aniq pozitsiya yoki umumiy xulosani rejalashtiring.\n3. Har bir paragrafda bitta asosiy fikrni rivojlantiring.\n4. Fikrlarni izoh va misollar bilan qo‘llab-quvvatlang.\n5. Grammatikani, so‘z tanlashni va tinish belgilarini tekshiring.\n\nMatningiz va topshiriq savolini yuboring. Men mezonlar bo‘yicha mashq uchun fikr-mulohaza va tuzatishlarni beraman.`,
+      `WRITING COACH\n\nРаботаем по шагам:\n1. Определите тип задания и ответьте на все части вопроса.\n2. До написания сформулируйте позицию или общий обзор.\n3. Разделите идеи на логичные абзацы.\n4. Подкрепляйте аргументы объяснениями и примерами.\n5. Проверьте грамматику, лексику и пунктуацию.\n\nПришлите тему и свой текст. Я дам учебную обратную связь по критериям и объясню исправления.`);
+    if (/speaking|pronunciation|fluency|говор|talaffuz|gapirish/.test(q)) return say(
+      `SPEAKING COACH\n\nWe’ll practise one question at a time. Try this IELTS-style question:\n“Describe a skill you would like to learn. Why is it important to you?”\n\nSpeak or type for about 45–60 seconds. Try this pattern: direct answer → reason → specific example → reflection. I’ll comment on fluency, vocabulary, grammar and answer development. Text chat cannot reliably judge your actual pronunciation; use audio input or a speaking recording for that.`,
+      `SPEAKING COACH\n\nBitta savoldan mashq qilamiz:\n“Describe a skill you would like to learn. Why is it important to you?”\n\n45–60 soniya gapiring yoki javobingizni yozing. Tuzilma: to‘g‘ridan-to‘g‘ri javob → sabab → aniq misol → xulosa. Men ravonlik, lug‘at, grammatika va fikrni rivojlantirishni tahlil qilaman. Oddiy matn orqali talaffuzni aniq baholab bo‘lmaydi.`,
+      `SPEAKING COACH\n\nПрактикуемся по одному вопросу:\n“Describe a skill you would like to learn. Why is it important to you?”\n\nГоворите или напишите ответ примерно 45–60 секунд. Структура: ответ → причина → конкретный пример → вывод. Я разберу беглость, лексику, грамматику и развитие ответа. По обычному тексту нельзя достоверно оценить произношение.`);
+    if (/reading|listening|ридинг|листенинг|o‘qish|tinglash/.test(q)) return say(
+      `READING & LISTENING COACH\n\nREADING: preview the title and paragraph structure, read the question carefully, underline key terms, then scan for meaning rather than matching words only. Watch for paraphrases and words that reverse meaning (however, although, despite).\n\nLISTENING: read questions before the audio, predict the type of answer, listen for paraphrases, and keep moving if you miss one answer. Check spelling, plurals and word limits.\n\nTell me which question type is difficult (True/False/Not Given, matching, headings, maps, form completion, etc.) and I’ll create a focused mini-drill.`,
+      `READING & LISTENING COACH\n\nREADING: sarlavha va paragraflarni ko‘zdan kechiring, savoldagi kalit so‘zlarni belgilang, keyin ma'noni izlang. Parafraz va qarama-qarshi ma'noli bog‘lovchilarga e'tibor bering.\n\nLISTENING: audio boshlanishidan oldin savollarni o‘qing, javob turini taxmin qiling, parafrazlarni tinglang. Imlo, ko‘plik va so‘z chegarasini tekshiring.\n\nQaysi savol turi qiyinligini ayting — sizga maxsus mini-mashq tuzaman.`,
+      `READING & LISTENING COACH\n\nREADING: сначала просмотрите заголовок и структуру текста, выделите ключевые слова вопроса и ищите смысловые совпадения, а не только одинаковые слова.\n\nLISTENING: прочитайте вопросы заранее, предскажите тип ответа, следите за перефразированием. Проверяйте орфографию, множественное число и лимит слов.\n\nНазовите сложный тип задания — подготовлю целевую мини-тренировку.`);
+    if (/grammar|grammat|граммат|grammatika|замон|tense/.test(q)) return say(
+      `GRAMMAR COACH\n\nWe’ll use a simple cycle: understand the rule → compare examples → notice the form → produce your own sentence → correct it.\n\nExample — Present Simple for routines: “She studies English every evening.”\nNegative: “She doesn’t study on Sundays.”\nQuestion: “Does she study every evening?”\n\nYour turn: write one true sentence about your daily routine. I’ll correct it and explain why.`,
+      `GRAMMAR COACH\n\nOddiy usul: qoidani tushunish → misollarni solishtirish → shaklni kuzatish → o‘z gapingizni tuzish → tuzatish.\n\nPresent Simple: “She studies English every evening.” Inkor: “She doesn’t study on Sundays.” Savol: “Does she study every evening?”\n\nEndi kundalik hayotingiz haqida bitta rost gap yozing. Men tuzatib, sababini tushuntiraman.`,
+      `GRAMMAR COACH\n\nРаботаем циклом: правило → примеры → форма → собственное предложение → исправление.\n\nPresent Simple: “She studies English every evening.” Отрицание: “She doesn’t study on Sundays.” Вопрос: “Does she study every evening?”\n\nНапишите одно правдивое предложение о своём распорядке. Я исправлю его и объясню почему.`);
+    if (/vocab|word|слово|словар|so‘z|lug‘at/.test(q)) return say(
+      `VOCABULARY COACH\n\nLearn words in useful phrases, with a situation and an example — not as isolated translations.\n• make progress — “I’m making progress with my listening.”\n• a challenging task — “The final passage was challenging.”\n• a reliable source — “Use a reliable source for your research.”\n\nMini-quiz: choose one phrase and write a new sentence. I’ll check meaning, grammar and naturalness, then give you a follow-up word set.`,
+      `VOCABULARY COACH\n\nSo‘zlarni alohida tarjima sifatida emas, ibora va vaziyat bilan o‘rganing.\n• make progress — “I’m making progress with my listening.”\n• a challenging task — “The final passage was challenging.”\n• a reliable source — “Use a reliable source for your research.”\n\nMini-test: bitta iborani tanlab, yangi gap yozing. Men ma'no, grammatika va tabiiyligini tekshiraman.`,
+      `VOCABULARY COACH\n\nУчите слова в устойчивых выражениях и контексте.\n• make progress — “I’m making progress with my listening.”\n• a challenging task — “The final passage was challenging.”\n• a reliable source — “Use a reliable source for your research.”\n\nМини-тест: выберите выражение и составьте новое предложение. Я проверю смысл, грамматику и естественность.`);
+    if (/plan|schedule|study plan|reja|план/.test(q)) return say(
+      `STUDY PLANNER\n\nA balanced 60-minute session could be:\n• 15 min — focused vocabulary or grammar\n• 20 min — one Reading or Listening task\n• 15 min — review every mistake and write the correct form\n• 10 min — Speaking or a short paragraph\n\nTo tailor a realistic plan, tell me your current level, target IELTS band, exam date (if booked), and how much time you can study each day.`,
+      `STUDY PLANNER\n\n60 daqiqalik muvozanatli mashg‘ulot:\n• 15 daqiqa — lug‘at yoki grammatika\n• 20 daqiqa — Reading yoki Listening topshirig‘i\n• 15 daqiqa — xatolarni tahlil qilish\n• 10 daqiqa — Speaking yoki qisqa matn\n\nRejani moslash uchun hozirgi darajangiz, maqsad IELTS ballingiz, imtihon sanasi va kunlik vaqtingizni yozing.`,
+      `STUDY PLANNER\n\nПример сбалансированного занятия на 60 минут:\n• 15 мин — лексика или грамматика\n• 20 мин — задание Reading или Listening\n• 15 мин — разбор ошибок\n• 10 мин — Speaking или короткий текст\n\nДля персонального плана укажите уровень, целевой балл IELTS, дату экзамена и доступное время в день.`);
+    if (/ielts|band|айлтс/.test(q)) return say(
+      `IELTS COACH\n\nI can help you practise all four skills, understand task types, review your writing, build speaking answers and create a weekly plan. I cannot guarantee an official band score; only an authorised IELTS assessment can provide that.\n\nStart with these details: (1) current English level, (2) target band, (3) Academic or General Training, (4) exam date, and (5) weakest skill. We’ll turn them into a step-by-step plan.`,
+      `IELTS COACH\n\nMen to‘rt ko‘nikmani mashq qilish, topshiriqlarni tushunish, Writing’ni tahlil qilish, Speaking javoblarini rivojlantirish va haftalik reja tuzishda yordam beraman. Rasmiy IELTS ballini kafolatlay olmayman.\n\nBoshlash uchun hozirgi darajangiz, maqsad ballingiz, Academic yoki General Training, imtihon sanasi va eng qiyin ko‘nikmangizni yozing.`,
+      `IELTS COACH\n\nЯ помогу тренировать четыре навыка, разбирать типы заданий, анализировать Writing, развивать ответы Speaking и составлять план. Официальный балл IELTS я гарантировать не могу.\n\nНапишите ваш уровень, целевой балл, Academic или General Training, дату экзамена и самый слабый навык.`);
+    if (/explain|this page|current section|tushuntir|объясни/.test(q)) return say(
+      `Let’s use the ${page} section effectively. First, tell me the exact lesson, button, question or feature you are looking at. I’ll explain its purpose, show the steps, give an example, and finish with a quick check so you can confirm you understand.`,
+      `${page} bo‘limidan samarali foydalanamiz. Qaysi dars, tugma, savol yoki funksiya haqida so‘rayotganingizni yozing. Men maqsadini, bajarish bosqichlarini va misolni tushuntirib, oxirida qisqa tekshiruv beraman.`,
+      `Давайте эффективно используем раздел «${page}». Напишите, какой урок, кнопка, вопрос или функция вызывает затруднение. Я объясню назначение, шаги, приведу пример и проверю понимание коротким вопросом.`);
+    return say(
+      `I’m ready to coach you in ${page}. I can explain grammar, build vocabulary, create A0–C2 practice, guide IELTS Reading/Listening strategies, review writing, practise speaking, and make a study plan.\n\nFor the most useful help, send the exact question or paste your answer. I’ll respond in small steps, explain corrections, give you a chance to try again, and adapt the next task to your answer.\n\nWhat is your current level: A0, A1, A2, B1, B2, C1 or C2?`,
+      `${page} bo‘limida sizga yordam berishga tayyorman. Grammatika, lug‘at, A0–C2 mashqlari, IELTS Reading/Listening strategiyalari, Writing tahlili, Speaking mashqi va o‘quv rejasida yordam beraman.\n\nAniq savol yoki javobingizni yuboring. Men bosqichma-bosqich tushuntiraman, xatolarni izohlayman va keyingi mashqni javobingizga moslayman.\n\nHozirgi darajangiz qaysi: A0, A1, A2, B1, B2, C1 yoki C2?`,
+      `Я помогу вам в разделе «${page}»: грамматика, лексика, упражнения A0–C2, стратегии IELTS Reading/Listening, проверка Writing, Speaking и учебный план.\n\nПришлите вопрос или свой ответ. Я объясню по шагам, разберу ошибки и подберу следующее упражнение по вашему результату.\n\nКакой у вас уровень: A0, A1, A2, B1, B2, C1 или C2?`);
+  }
+  const conversation = [];
+  async function reply(question){
+    const endpoint = window.IELTSFLOW_AI_TUTOR_ENDPOINT;
+    if (endpoint) {
+      try {
+        statusEl.textContent = 'Thinking…';
+        const response = await fetch(endpoint, {method:'POST',headers:{'Content-Type':'application/json'},credentials:'include',body:JSON.stringify({message:question,language:lang(),section:sectionName(),page:location.pathname,history:conversation.slice(-12),selectedText:(window.getSelection?.().toString()||'').slice(0,2000),visibleHeading:document.querySelector('.view.active h1,.view.active h2,.view.active h3')?.textContent?.trim()||''})});
+        if (!response.ok) throw new Error('Tutor service returned ' + response.status);
+        const data = await response.json();
+        const answer = data.reply || data.answer || data.message;
+        if (!answer || typeof answer !== 'string') throw new Error('No tutor reply received');
+        footnote.textContent = 'AI tutor connected · Replies are generated by your configured service.';
+        return answer;
+      } catch (err) {
+        console.error('[IELTSFlow Tutor]', err);
+        statusEl.textContent = 'Guided mode';
+      }
+    }
+    return localGuidance(question);
+  }
+  async function sendQuestion(value){
+    const question = String(value || '').trim(); if (!question || send.disabled) return;
+    addMessage('user', question); input.value = ''; send.disabled = true;
+    const waiting = document.createElement('div'); waiting.className = 'ifx-tutor-msg bot'; waiting.textContent = '…'; messages.appendChild(waiting); messages.scrollTop = messages.scrollHeight;
+    const answer = await reply(question); waiting.remove(); addMessage('bot', answer); conversation.push({role:'user',content:question},{role:'assistant',content:answer}); if(conversation.length>24) conversation.splice(0,conversation.length-24); send.disabled = false; input.focus();
+  }
+  launcher.addEventListener('click', () => panel.classList.contains('open') ? shut() : open());
+  close.addEventListener('click', shut);
+  form.addEventListener('submit', e => { e.preventDefault(); sendQuestion(input.value); });
+  input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
+  document.getElementById('ifx-tutor-suggestions').addEventListener('click', e => { const b=e.target.closest('[data-ifx-prompt]'); if(b) sendQuestion(b.dataset.ifxPrompt); });
+  document.addEventListener('keydown', e => { if(e.key==='Escape' && panel.classList.contains('open')) shut(); });
+  document.getElementById('lang-select')?.addEventListener('change', () => { updateContext(); if(messages.children.length===1) messages.firstElementChild.lastElementChild.textContent=welcomeText(); });
+  const nav = window.navigate;
+  if (typeof nav === 'function') window.navigate = function(route){ const out=nav.apply(this,arguments); updateContext(); return out; };
+  const sectionStickers = {home:'🏡',lessons:'📚',practice:'✍️',mocks:'🖥️',pro:'🏆',admin:'🛡️'};
+  document.querySelectorAll('.mob-nav-btn[data-route]').forEach(button => { const icon=button.querySelector('.ico'); if(icon) icon.textContent=sectionStickers[button.dataset.route]||'✦'; });
+  document.querySelectorAll('.nav-link[data-route]').forEach(button => { button.setAttribute('aria-label',button.textContent.trim()); });
+  updateContext();
+})();
+</script>
+
+
+<style id="ieltsflow-sticker-color-polish">
+/* Cohesive IELTSFlow sticker treatment: theme-aware forest green, ivory and muted gold. */
+/* Remove decorative page-floating stickers and random card sparkles; keep stickers on navigation controls only. */
+.ifx-sticker-ambient,.ifx-sticker{display:none!important}
+html body :is(#view-lessons .card,#view-practice .card,#view-pro .card,#view-mocks .card,#view-admin .card):nth-child(odd)::after{content:none!important;display:none!important}
+#view-home .ed-hero-halo::after{content:none!important}
+
+.nav-links{align-items:center;gap:clamp(3px,.55vw,9px)}
+.nav-link[data-route]{display:inline-flex;align-items:center;gap:9px;min-height:42px;padding:7px 12px;border:1px solid transparent;border-radius:13px;color:var(--muted);font-weight:700;letter-spacing:-.01em;transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease}
+.nav-link[data-route]::before{content:"";display:inline-grid;place-items:center;width:31px;height:31px;flex:0 0 31px;border:1px solid var(--primary-border);border-radius:11px;background:linear-gradient(145deg,var(--surface),var(--primary-soft));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 5px rgba(20,48,31,.08);font-size:17px;line-height:1;transform:none;transition:background .18s ease,border-color .18s ease,box-shadow .18s ease}
+.nav-link[data-route="home"]::before{content:"🏡"}
+.nav-link[data-route="lessons"]::before{content:"📚"}
+.nav-link[data-route="practice"]::before{content:"✍️"}
+.nav-link[data-route="mocks"]::before{content:"🎧"}
+.nav-link[data-route="pro"]::before{content:"🏅"}
+.nav-link[data-route="admin"]::before{content:"🛡️"}
+.nav-link[data-route]:hover{color:var(--text);background:var(--surface-2);border-color:var(--border);transform:translateY(-1px)}
+.nav-link[data-route].active{color:var(--primary);background:var(--primary-soft);border-color:var(--primary-border)}
+.nav-link[data-route]:hover::before,.nav-link[data-route].active::before{background:linear-gradient(145deg,var(--surface),var(--primary-soft));border-color:var(--accent-2);box-shadow:0 3px 9px var(--primary-glow)}
+.nav-link[data-route]:focus-visible,.mob-nav-btn:focus-visible{outline:3px solid var(--accent-2);outline-offset:3px}
+
+.mobile-bottom-nav{background:var(--nav-bg)!important;border-top:1px solid var(--border)!important;backdrop-filter:blur(16px)}
+.mob-nav-btn{min-width:0;flex:1;display:flex;align-items:center;justify-content:center;gap:3px;padding:7px 4px 6px;border-radius:13px;color:var(--muted);transition:background .18s ease,color .18s ease}
+.mob-nav-btn span.ico{display:grid;place-items:center;width:34px;height:31px;margin:0 0 2px;border:1px solid var(--primary-border);border-radius:11px;background:linear-gradient(145deg,var(--surface),var(--primary-soft));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 5px rgba(20,48,31,.08);font-size:18px;line-height:1;transform:none;transition:background .18s ease,border-color .18s ease,box-shadow .18s ease}
+.mob-nav-btn.active{color:var(--primary);background:var(--primary-soft)}
+.mob-nav-btn.active span.ico{background:linear-gradient(145deg,var(--surface),var(--primary-soft));border-color:var(--accent-2);box-shadow:0 3px 9px var(--primary-glow);transform:translateY(-1px)}
+.mob-nav-btn:not(.active):hover{color:var(--text);background:var(--surface-2)}
+
+#ifx-tutor-launcher{background:linear-gradient(135deg,var(--primary),var(--accent-2))!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:0 10px 28px rgba(20,48,31,.24),inset 0 1px 0 rgba(255,255,255,.22)!important}
+#ifx-tutor-launcher .ifx-tutor-orb{background:linear-gradient(145deg,#fffdf4,#eadbb5)!important;color:#23452e!important}
+#ifx-tutor-panel{border-color:var(--primary-border)!important}
+.ifx-tutor-head{background:linear-gradient(120deg,var(--primary),var(--accent-2))!important}
+.ifx-tutor-avatar{background:linear-gradient(145deg,#fffdf4,#eadbb5)!important}
+.ifx-tutor-tools button span{background:linear-gradient(145deg,var(--surface),var(--primary-soft))!important;border:1px solid var(--primary-border)}
+
+@media(max-width:900px){.nav-links{gap:2px}.nav-link[data-route]{gap:6px;padding:6px 8px;font-size:.82rem}.nav-link[data-route]::before{width:28px;height:28px;flex-basis:28px;font-size:15px}}
+@media(max-width:700px){.nav-link[data-route]::before{display:inline-grid!important}.nav-link[data-route]{gap:6px}.mob-nav-btn{font-size:.64rem!important;font-weight:700!important;line-height:1.15}.mob-nav-btn span.ico{width:32px;height:30px;font-size:17px}.ifx-tutor-tools button{border-radius:11px}}
+@media(max-width:380px){.mob-nav-btn{font-size:.59rem!important;padding-left:2px;padding-right:2px}.mob-nav-btn span.ico{width:29px;height:28px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){.nav-link[data-route],.nav-link[data-route]::before,.mob-nav-btn,.mob-nav-btn span.ico{transition:none!important}}
+</style>
+
+
+<style id="ieltsflow-ai-tutor-top-navbar-placement">
+/* AI Tutor is a first-class item in the main navigation, not a separate second-row action. */
+.nav-links{align-items:center;flex-wrap:nowrap;}
+#ifx-tutor-launcher.ifx-tutor-nav-link{
+  position:relative!important;inset:auto!important;display:inline-flex!important;align-items:center;gap:8px;
+  flex:0 0 auto;white-space:nowrap;min-height:42px;padding:5px 12px 5px 7px!important;
+  border:1px solid var(--primary-border)!important;border-radius:13px!important;
+  background:var(--primary-soft)!important;color:var(--primary)!important;
+  box-shadow:none!important;font-size:.84rem;font-weight:800;line-height:1.1;transform:none;
+}
+#ifx-tutor-launcher.ifx-tutor-nav-link .ifx-tutor-orb{width:30px!important;height:30px!important;font-size:18px!important;flex:0 0 30px}
+#ifx-tutor-launcher.ifx-tutor-nav-link:hover{background:var(--surface-2)!important;border-color:var(--accent-2)!important;transform:translateY(-1px)!important}
+#ifx-tutor-launcher .ifx-tutor-pulse{display:none!important}
+#ifx-tutor-panel{top:76px!important;right:20px!important;bottom:auto!important;transform-origin:top right!important;z-index:121!important;height:min(680px,calc(100dvh - 92px))!important}
+@media(max-width:1050px){
+ .nav-inner{gap:10px}
+ .nav-links{gap:2px}
+ .nav-link[data-route]{padding:6px 7px;font-size:.78rem}
+ #ifx-tutor-launcher.ifx-tutor-nav-link{padding:5px 8px 5px 6px!important;font-size:.78rem}
+}
+@media(max-width:760px){
+ .nav-inner{flex-wrap:wrap}
+ .nav-links{order:3;width:100%;justify-content:center;flex-wrap:wrap}
+ .nav-actions{margin-left:auto}
+ #ifx-tutor-launcher.ifx-tutor-nav-link{min-height:38px;padding:4px 9px 4px 6px!important;font-size:.76rem}
+ #ifx-tutor-launcher.ifx-tutor-nav-link .ifx-tutor-orb{width:27px!important;height:27px!important;flex-basis:27px}
+ #ifx-tutor-panel{top:118px!important;right:8px!important;width:calc(100vw - 16px)!important;height:min(650px,calc(100dvh - 130px))!important}
+}
+</style>
 </body>
 </html>
+
+
+<style id="ieltsflow-auth-fit-viewport">
+/* Enlarge the authentication window so it uses the available screen space. */
+@media (min-width: 701px) {
+  #auth-modal.auth-backdrop.open {
+    padding: 24px !important;
+  }
+  #auth-modal .auth-shell {
+    width: min(1120px, calc(100vw - 48px)) !important;
+    height: min(88dvh, 680px) !important;
+    min-height: min(520px, calc(100dvh - 48px)) !important;
+    max-height: calc(100dvh - 48px) !important;
+  }
+  #auth-modal .auth-card {
+    padding: clamp(30px, 4vw, 58px) clamp(34px, 4.4vw, 64px) !important;
+  }
+}
+@media (max-width: 700px) {
+  #auth-modal .auth-shell {
+    width: min(100%, 520px) !important;
+    height: min(94dvh, 760px) !important;
+    max-height: calc(100dvh - 20px) !important;
+  }
+}
+</style>
+
+
+
+<style id="ieltsflow-academic-green-auth-final">
+/* FINAL AUTH-ONLY DESIGN: warm academic green + white split card */
+#auth-modal.auth-backdrop.open{
+  position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  box-sizing:border-box!important;padding:clamp(12px,2.5vh,28px)!important;overflow:hidden!important;
+  background:#DFF3DC!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+#auth-modal.auth-backdrop:before,
+#auth-modal.auth-backdrop:after{display:none!important}
+#auth-modal .auth-shell{
+  position:relative!important;isolation:isolate!important;z-index:1!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  width:min(100%,1080px)!important;height:min( min( min(78vh,650px), calc(100dvh - 40px)), 650px)!important;
+  min-height:470px!important;max-height:calc(100dvh - 32px)!important;
+  padding:0!important;margin:0!important;gap:0!important;overflow:hidden!important;
+  border:0!important;border-radius:24px!important;background:#fff!important;
+  box-shadow:0 28px 72px rgba(36,75,43,.19),0 8px 22px rgba(36,75,43,.08)!important;
+}
+#auth-modal .auth-visual{
+  position:relative!important;display:block!important;min-width:0!important;min-height:0!important;
+  overflow:hidden!important;border:0!important;border-radius:0!important;filter:none!important;
+  background-color:#31583b!important;
+  background-image:url("ieltsflow-registration-3d.webp")!important;
+  background-size:cover!important;background-position:47% center!important;
+}
+#auth-modal .auth-visual:after{
+  content:""!important;position:absolute!important;inset:0!important;pointer-events:none!important;
+  background:linear-gradient(180deg,rgba(7,30,17,.02),rgba(7,30,17,.08))!important;
+}
+#auth-modal .auth-visual-copy{display:none!important}
+#auth-modal .auth-card{
+  position:relative!important;align-self:stretch!important;display:flex!important;flex-direction:column!important;
+  justify-content:center!important;align-items:stretch!important;box-sizing:border-box!important;
+  width:100%!important;max-width:none!important;height:100%!important;max-height:none!important;
+  min-width:0!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;
+  padding:clamp(26px,4.1vh,48px) clamp(34px,4.4vw,58px)!important;margin:0!important;
+  border:0!important;border-radius:0!important;background:#fff!important;color:#17251a!important;
+  box-shadow:none!important;text-align:center!important;transform:none!important;animation:none!important;
+  scrollbar-width:thin;scrollbar-color:#dce9d8 transparent;
+}
+#auth-modal .auth-card:before,#auth-modal .auth-card:after{display:none!important}
+#auth-modal .auth-close{
+  position:absolute!important;top:16px!important;right:16px!important;z-index:5!important;
+  display:grid!important;place-items:center!important;width:30px!important;height:30px!important;
+  border:0!important;border-radius:50%!important;background:#f4f8f2!important;color:#657567!important;
+  font-size:20px!important;line-height:1!important;box-shadow:none!important;transform:none!important;
+}
+#auth-modal .auth-close:hover{background:#eaf3e6!important}
+#auth-modal .auth-mark{display:none!important}
+#auth-modal .auth-card h3{
+  margin:0!important;color:#17251a!important;text-align:center!important;
+  font-family:Inter,"Plus Jakarta Sans",system-ui,sans-serif!important;
+  font-size:clamp(1.9rem,3vw,2.55rem)!important;line-height:1.08!important;
+  font-weight:850!important;letter-spacing:-.055em!important;transform:none!important;
+}
+#auth-modal .auth-subtitle{
+  margin:10px 0 clamp(22px,3.2vh,32px)!important;color:#8a958b!important;
+  font-size:clamp(.65rem,1vw,.76rem)!important;line-height:1.55!important;
+  font-weight:500!important;letter-spacing:.19em!important;text-transform:uppercase!important;
+  text-align:center!important;transform:none!important;
+}
+#auth-modal .auth-field{margin:0 0 12px!important;text-align:left!important;transform:none!important}
+#auth-modal .auth-field label{display:none!important}
+#auth-modal .auth-input-wrap{
+  display:flex!important;align-items:center!important;gap:12px!important;
+  min-height:54px!important;padding:0 16px!important;
+  border:1px solid #E5E7EB!important;border-radius:999px!important;background:#fff!important;
+  box-shadow:0 3px 10px rgba(25,48,29,.035)!important;transform:none!important;
+  transition:border-color .2s ease,box-shadow .2s ease!important;
+}
+#auth-modal .auth-input-wrap:focus-within{
+  border-color:#92C95D!important;box-shadow:0 0 0 3px rgba(146,224,84,.18)!important;
+}
+#auth-modal .auth-field-icon{width:19px!important;flex:0 0 19px!important;color:#829184!important;font-size:17px!important;text-align:center!important}
+#auth-modal .auth-input-wrap .form-input{
+  min-width:0!important;flex:1!important;padding:10px 0!important;border:0!important;outline:0!important;
+  background:transparent!important;box-shadow:none!important;color:#26352a!important;font-size:.92rem!important;
+}
+#auth-modal .auth-input-wrap .form-input::placeholder{color:#9aa49c!important;opacity:1!important}
+#auth-modal .auth-eye{
+  display:grid!important;place-items:center!important;min-width:28px!important;min-height:30px!important;
+  border:0!important;border-radius:50%!important;background:transparent!important;color:#758477!important;
+  font-size:17px!important;cursor:pointer!important;
+}
+#auth-modal .auth-eye:focus-visible,#auth-modal .auth-close:focus-visible,
+#auth-modal .auth-login-btn:focus-visible,#auth-modal .auth-google-btn:focus-visible{
+  outline:3px solid rgba(116,181,73,.38)!important;outline-offset:3px!important;
+}
+#auth-modal .auth-options{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  margin:clamp(17px,2.5vh,24px) 2px 17px!important;color:#56645a!important;
+  font-size:.78rem!important;transform:none!important;
+}
+#auth-modal .auth-remember{display:flex!important;align-items:center!important;gap:9px!important;cursor:pointer!important}
+#auth-modal .auth-remember input{
+  appearance:none!important;-webkit-appearance:none!important;display:grid!important;place-items:center!important;
+  width:17px!important;height:17px!important;margin:0!important;border:1px solid #b9c9b5!important;
+  border-radius:3px!important;background:#fff!important;accent-color:#92E054!important;
+}
+#auth-modal .auth-remember input:checked{border-color:#92E054!important;background:#92E054!important}
+#auth-modal .auth-remember input:checked:after{content:"✓";font-size:13px;font-weight:900;color:#29402a}
+#auth-modal .auth-login-btn{
+  position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;min-height:54px!important;padding:0 52px!important;margin:0!important;
+  border:0!important;border-radius:999px!important;background:#92E054!important;color:#1d351f!important;
+  font-size:.96rem!important;font-weight:800!important;box-shadow:0 7px 16px rgba(119,183,67,.20)!important;
+  transform:none!important;transition:filter .2s ease,transform .2s ease,box-shadow .2s ease!important;
+}
+#auth-modal .auth-login-btn:hover{filter:brightness(1.035)!important;transform:translateY(-1px)!important;box-shadow:0 10px 20px rgba(119,183,67,.25)!important}
+#auth-modal .auth-login-btn:active{transform:translateY(1px)!important}
+#auth-modal .auth-login-btn span{
+  position:absolute!important;right:7px!important;top:50%!important;transform:translateY(-50%)!important;
+  display:grid!important;place-items:center!important;width:39px!important;height:39px!important;
+  border-radius:50%!important;background:rgba(255,255,255,.30)!important;color:#24452a!important;font-size:23px!important;
+}
+#auth-modal .auth-divider{
+  display:flex!important;align-items:center!important;gap:12px!important;
+  margin:19px 0 14px!important;color:#849087!important;font-size:.62rem!important;
+  font-weight:750!important;letter-spacing:.17em!important;transform:none!important;
+}
+#auth-modal .auth-divider:before,#auth-modal .auth-divider:after{content:""!important;height:1px!important;flex:1!important;background:#e6ece4!important}
+#auth-modal .auth-google-btn{
+  display:flex!important;align-items:center!important;justify-content:center!important;gap:11px!important;
+  width:100%!important;min-height:51px!important;border:1px solid #e5e9e5!important;border-radius:999px!important;
+  background:#fff!important;color:#354339!important;font-size:.84rem!important;font-weight:650!important;
+  box-shadow:0 3px 10px rgba(25,48,29,.035)!important;transform:none!important;
+  transition:background .2s ease,border-color .2s ease,transform .2s ease!important;
+}
+#auth-modal .auth-google-btn:hover{background:#fbfdfb!important;border-color:#cbdcc7!important;transform:translateY(-1px)!important}
+#auth-modal .google-g{font-size:23px!important}
+#auth-modal .auth-terms{
+  margin:14px 0 0!important;color:#8a958b!important;text-align:center!important;
+  font-size:.62rem!important;line-height:1.5!important;letter-spacing:0!important;text-transform:none!important;
+}
+#auth-modal .auth-card .fb-row{
+  display:flex!important;align-items:center!important;justify-content:center!important;flex-wrap:wrap!important;
+  gap:4px 6px!important;margin:12px 0 0!important;transform:none!important;
+}
+#auth-modal .auth-card .fb-switch-label{font-size:.77rem!important;color:#7d897f!important}
+#auth-modal .auth-card .fb-link{padding:3px 0!important;color:#477d3e!important;font-size:.78rem!important;font-weight:750!important}
+#auth-modal .auth-card .fb-reset-link{flex-basis:100%!important;text-align:center!important;margin-top:1px!important}
+#auth-modal .auth-card .fb-msg{min-height:16px!important;margin:6px 1px!important;font-size:.75rem!important;text-align:left!important}
+#auth-modal .auth-card .fb-verify-box{transform:none!important}
+@media(max-width:760px){
+  #auth-modal.auth-backdrop.open{padding:12px!important}
+  #auth-modal .auth-shell{
+    grid-template-columns:1fr!important;grid-template-rows:minmax(150px,30dvh) minmax(0,1fr)!important;
+    width:min(100%,500px)!important;height:min(94dvh,760px)!important;min-height:0!important;
+    max-height:calc(100dvh - 24px)!important;border-radius:22px!important;
+  }
+  #auth-modal .auth-visual{background-position:center 43%!important}
+  #auth-modal .auth-card{padding:22px clamp(20px,6vw,42px)!important}
+  #auth-modal .auth-subtitle{margin:7px 0 16px!important}
+  #auth-modal .auth-options{margin:12px 2px 13px!important}
+  #auth-modal .auth-divider{margin:13px 0 10px!important}
+  #auth-modal .auth-terms{margin-top:10px!important}
+  #auth-modal .auth-card .fb-row{margin-top:8px!important}
+}
+@media(max-width:420px){
+  #auth-modal .auth-shell{grid-template-rows:minmax(118px,23dvh) minmax(0,1fr)!important}
+  #auth-modal .auth-card{padding:17px 18px!important}
+  #auth-modal .auth-card h3{font-size:1.75rem!important}
+  #auth-modal .auth-subtitle{font-size:.59rem!important;letter-spacing:.14em!important}
+  #auth-modal .auth-input-wrap{min-height:48px!important}
+  #auth-modal .auth-login-btn{min-height:49px!important}
+  #auth-modal .auth-google-btn{min-height:46px!important}
+}
+@media(max-height:620px) and (min-width:761px){
+  #auth-modal .auth-shell{height:calc(100dvh - 28px)!important;min-height:0!important}
+  #auth-modal .auth-card{padding:14px 38px!important}
+  #auth-modal .auth-subtitle{margin:5px 0 12px!important}
+  #auth-modal .auth-field{margin-bottom:7px!important}
+  #auth-modal .auth-input-wrap{min-height:44px!important}
+  #auth-modal .auth-options{margin:8px 2px 10px!important}
+  #auth-modal .auth-login-btn{min-height:45px!important}
+  #auth-modal .auth-divider{margin:10px 0!important}
+  #auth-modal .auth-google-btn{min-height:43px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #auth-modal .auth-login-btn,#auth-modal .auth-google-btn{transition:none!important}
+}
+</style>
+
+
+
+<style id="ieltsflow-liquid-motion-auth">
+/* IELTSFlow — 3D Liquid Motion authentication, scoped to the auth modal */
+#auth-modal.auth-backdrop.open{
+  background:
+    radial-gradient(ellipse at 12% 18%,rgba(178,226,131,.22),transparent 35%),
+    radial-gradient(ellipse at 88% 78%,rgba(39,111,73,.18),transparent 38%),
+    rgba(7,24,16,.72)!important;
+  backdrop-filter:blur(18px) saturate(1.15)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(1.15)!important;
+}
+#auth-modal .auth-shell{
+  border:1px solid rgba(225,247,216,.65)!important;
+  border-radius:30px!important;
+  background:#fbfdf9!important;
+  box-shadow:0 38px 100px rgba(0,0,0,.34),0 0 0 1px rgba(255,255,255,.12),0 0 55px rgba(133,205,102,.13)!important;
+  animation:ifLiquidShellIn .7s cubic-bezier(.16,1,.3,1) both!important;
+}
+@keyframes ifLiquidShellIn{
+  from{opacity:0;transform:translateY(22px) scale(.965);filter:blur(8px)}
+  to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+#auth-modal .auth-visual{
+  isolation:isolate!important;
+  background-color:#123b29!important;
+  background-image:
+    radial-gradient(ellipse at 22% 20%,rgba(211,255,167,.78) 0,rgba(147,220,112,.34) 13%,transparent 35%),
+    radial-gradient(ellipse at 78% 28%,rgba(71,169,119,.82) 0,transparent 38%),
+    radial-gradient(ellipse at 58% 90%,rgba(8,73,49,.96) 0,transparent 48%),
+    linear-gradient(145deg,#0c2e20 0%,#1d6040 48%,#0c3324 100%)!important;
+  background-size:160% 160%!important;
+  animation:ifLiquidBackdrop 14s ease-in-out infinite alternate!important;
+}
+@keyframes ifLiquidBackdrop{
+  0%{background-position:0% 0%}
+  50%{background-position:70% 45%}
+  100%{background-position:100% 100%}
+}
+#auth-modal .auth-visual:before{
+  content:""!important;
+  position:absolute!important;
+  z-index:0!important;
+  width: min(76%,440px)!important;
+  aspect-ratio:1!important;
+  left:12%!important;top:17%!important;
+  border-radius:38% 62% 58% 42% / 43% 38% 62% 57%!important;
+  background:
+    radial-gradient(circle at 32% 25%,rgba(255,255,255,.88),rgba(218,255,186,.46) 13%,transparent 30%),
+    linear-gradient(145deg,rgba(184,242,145,.82),rgba(63,165,109,.48) 48%,rgba(15,86,58,.76))!important;
+  border:1px solid rgba(239,255,226,.62)!important;
+  box-shadow:inset 18px 18px 36px rgba(255,255,255,.22),inset -24px -28px 42px rgba(4,47,30,.42),0 28px 70px rgba(0,0,0,.25)!important;
+  filter:drop-shadow(0 18px 24px rgba(0,0,0,.18))!important;
+  transform:rotate(-18deg) translateZ(45px)!important;
+  animation:ifLiquidBlob 11s ease-in-out infinite!important;
+  pointer-events:none!important;
+}
+#auth-modal .auth-visual:after{
+  content:""!important;
+  position:absolute!important;z-index:0!important;inset:0!important;
+  pointer-events:none!important;
+  background:
+    radial-gradient(ellipse at 72% 72%,rgba(203,255,161,.18),transparent 26%),
+    radial-gradient(ellipse at 15% 82%,rgba(255,255,255,.12),transparent 24%),
+    linear-gradient(180deg,rgba(5,28,18,.02),rgba(4,25,16,.48))!important;
+}
+@keyframes ifLiquidBlob{
+  0%,100%{border-radius:38% 62% 58% 42% / 43% 38% 62% 57%;transform:rotate(-18deg) translate3d(0,0,45px) scale(1)}
+  35%{border-radius:55% 45% 37% 63% / 52% 60% 40% 48%;transform:rotate(4deg) translate3d(12px,-13px,58px) scale(1.045)}
+  70%{border-radius:43% 57% 63% 37% / 38% 48% 52% 62%;transform:rotate(17deg) translate3d(-8px,10px,38px) scale(.97)}
+}
+#auth-modal .auth-visual-copy{
+  display:block!important;position:absolute!important;z-index:2!important;
+  left:0!important;right:0!important;bottom:0!important;
+  max-width:none!important;padding:clamp(28px,4vw,52px)!important;
+  color:#fff!important;text-align:left!important;
+  text-shadow:0 2px 22px rgba(0,0,0,.22)!important;
+}
+#auth-modal .auth-visual-kicker{
+  display:inline-flex!important;align-items:center!important;gap:8px!important;
+  padding:8px 12px!important;margin-bottom:17px!important;
+  border:1px solid rgba(232,255,222,.35)!important;border-radius:999px!important;
+  background:rgba(225,255,215,.12)!important;backdrop-filter:blur(12px)!important;
+  color:#e2ffd1!important;font-size:.66rem!important;letter-spacing:.2em!important;
+}
+#auth-modal .auth-visual-copy h2{
+  max-width:440px!important;margin:0 0 13px!important;
+  color:#fff!important;font-size:clamp(2rem,3.3vw,3.2rem)!important;
+  line-height:1.02!important;letter-spacing:-.055em!important;
+}
+#auth-modal .auth-visual-copy p{
+  max-width:350px!important;color:rgba(245,255,241,.84)!important;
+  font-size:.92rem!important;line-height:1.65!important;
+}
+#auth-modal .auth-card{
+  background:linear-gradient(155deg,#ffffff 0%,#fbfdf9 65%,#f2f8ee 100%)!important;
+  box-shadow:inset 1px 0 rgba(255,255,255,.9),-12px 0 35px rgba(19,63,37,.045)!important;
+}
+#auth-modal .auth-card h3{color:#183b28!important}
+#auth-modal .auth-subtitle{color:#829287!important}
+#auth-modal .auth-input-wrap{
+  border:1px solid #e2ebdf!important;border-radius:17px!important;
+  background:linear-gradient(145deg,#fff,#f7faf5)!important;
+  box-shadow:inset 0 1px 2px rgba(26,67,38,.035),0 5px 15px rgba(29,71,39,.045)!important;
+}
+#auth-modal .auth-input-wrap:focus-within{
+  border-color:#8bc76b!important;
+  box-shadow:0 0 0 4px rgba(139,199,107,.15),0 9px 22px rgba(42,103,54,.09)!important;
+}
+#auth-modal .auth-login-btn{
+  border-radius:16px!important;
+  background:linear-gradient(110deg,#b8ed83 0%,#8ed35e 48%,#69b94d 100%)!important;
+  color:#17351f!important;
+  box-shadow:0 9px 0 #4e963c,0 17px 28px rgba(78,150,60,.22),inset 0 1px 0 rgba(255,255,255,.65)!important;
+}
+#auth-modal .auth-login-btn:hover{
+  transform:translateY(-3px)!important;
+  box-shadow:0 12px 0 #4e963c,0 22px 34px rgba(78,150,60,.25),inset 0 1px 0 rgba(255,255,255,.7)!important;
+}
+#auth-modal .auth-login-btn:active{transform:translateY(4px)!important;box-shadow:0 4px 0 #4e963c,0 8px 15px rgba(78,150,60,.18)!important}
+#auth-modal .auth-google-btn{
+  border-radius:16px!important;background:#fff!important;border-color:#e1e9de!important;
+}
+#auth-modal .auth-close{background:#eef5e9!important;color:#47634b!important}
+@media(max-width:760px){
+  #auth-modal .auth-shell{grid-template-rows:minmax(180px,29dvh) minmax(0,1fr)!important}
+  #auth-modal .auth-visual:before{width:min(52%,260px)!important;left:25%!important;top:2%!important}
+  #auth-modal .auth-visual-copy{padding:20px 23px!important}
+  #auth-modal .auth-visual-kicker{margin-bottom:7px!important;padding:5px 9px!important}
+  #auth-modal .auth-visual-copy h2{font-size:clamp(1.45rem,6vw,2rem)!important;margin-bottom:5px!important}
+  #auth-modal .auth-visual-copy p{font-size:.72rem!important;line-height:1.4!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #auth-modal .auth-shell,#auth-modal .auth-visual{animation:none!important}
+  #auth-modal .auth-visual:before{animation:none!important}
+}
+</style>
+<style id="ifx-liquid-3d-auth">
+html body #auth-modal.auth-backdrop.open{background:radial-gradient(circle at 15% 15%,#2f7d4f,transparent 45%),radial-gradient(circle at 85% 90%,#8fbf3f66,transparent 40%),#08251a!important;padding:clamp(8px,2.5vw,28px)!important}
+html body #auth-modal .auth-shell{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;width:min(100%,1120px)!important;height:min(720px,calc(100dvh - 32px))!important;min-height:0!important;max-height:calc(100dvh - 16px)!important;padding:10px!important;gap:10px!important;border-radius:34px!important;background:#ffffff1f!important;border:1px solid #ffffff40!important;box-shadow:0 40px 90px #0009,inset 0 1px 0 #ffffff55!important}
+html body #auth-modal .auth-visual{display:block!important;position:relative!important;min-height:0!important;max-height:none!important;border-radius:25px!important;overflow:hidden!important;background:radial-gradient(circle at 50% 35%,#23704a,#0b3524 55%,#051a11)!important;animation:none!important}
+html body #auth-modal .auth-visual:before,html body #auth-modal .auth-visual:after{display:none!important}
+#auth-modal .ifx-liquid{position:absolute;inset:0;width:100%;height:100%}
+#auth-modal .ifx-fallback{position:absolute;width:56%;aspect-ratio:1;left:22%;top:16%;background:radial-gradient(circle at 32% 26%,#f4ffd9,#a4d95a 18%,#1f9d66 50%,#06452c);box-shadow:inset -18px -24px 45px #022b1acc,0 40px 60px #0008;animation:ifxMorph 11s ease-in-out infinite alternate}
+@keyframes ifxMorph{0%{border-radius:42% 58% 63% 37%/45% 41% 59% 55%}100%{border-radius:62% 38% 38% 62%/58% 62% 38% 42%;transform:rotate(14deg) translateY(10px)}}
+html body #auth-modal .auth-visual-copy{display:block!important;position:absolute!important;z-index:1;left:0;right:0;bottom:0;padding:clamp(16px,3vw,36px)!important;background:linear-gradient(transparent,#03140ddd);text-align:left}
+html body #auth-modal .auth-visual-copy h2{font:700 clamp(1.5rem,2.8vw,2.5rem)/1.05 'Cormorant Garamond',serif!important;letter-spacing:-.01em!important;color:#fff!important;margin:6px 0!important}
+html body #auth-modal .auth-card{justify-content:safe center!important;border-radius:25px!important;background:linear-gradient(155deg,#fffffff7,#eef8eaf2)!important;box-shadow:inset 0 1px 0 #fff,inset 0 -18px 40px #7fb46a18!important;padding:clamp(18px,3.5vh,44px) clamp(20px,4vw,56px)!important;transform:none!important}
+html body #auth-modal .auth-card h3{font:700 clamp(2rem,3.4vw,2.9rem)/1.05 'Cormorant Garamond',serif!important;letter-spacing:-.01em!important;color:#103522!important}
+html body #auth-modal .auth-subtitle{margin:6px 0 clamp(12px,2.6vh,28px)!important;text-align:center!important;text-transform:none!important;letter-spacing:0!important;color:#5c705f!important}
+html body #auth-modal .auth-field{margin:0 0 12px!important;transform:none!important}
+html body #auth-modal .auth-input-wrap{min-height:clamp(46px,7vh,56px)!important;border-radius:18px!important;border:1.5px solid #cfe2c8!important;background:#f7fbf5!important;box-shadow:inset 0 3px 7px #2c5a2e14,0 1px 0 #fff!important;transform:none!important;transition:border-color .25s,box-shadow .25s,transform .25s!important}
+html body #auth-modal .auth-input-wrap:focus-within{border-color:#38a169!important;background:#fff!important;box-shadow:0 0 0 4px #8fd14f40,0 8px 22px #1f7a4a2e!important;transform:translateY(-2px)!important}
+html body #auth-modal .auth-input-wrap .form-input{font-size:16px!important;color:#14301f!important}
+html body #auth-modal .auth-login-btn,html body #auth-modal .fb-verify-box .btn-primary{min-height:clamp(46px,7vh,56px)!important;flex-shrink:0;border:0!important;border-radius:18px!important;color:#fff!important;background:linear-gradient(180deg,#2f9b62,#17643f)!important;box-shadow:inset 0 1px 0 #ffffff66,0 5px 0 #0c3d27,0 14px 24px #17643f55!important;transform:none!important;transition:transform .15s,box-shadow .15s,filter .2s!important}
+html body #auth-modal .auth-login-btn span{background:#e8c76a!important;color:#23370f!important;width:36px!important;height:36px!important}
+html body #auth-modal .auth-google-btn{min-height:clamp(44px,6.5vh,52px)!important;flex-shrink:0;border:1px solid #d5e3cf!important;border-radius:18px!important;background:#fff!important;box-shadow:0 4px 0 #cfdcc8,0 10px 20px #24502a18!important;transform:none!important;transition:transform .15s,box-shadow .15s!important}
+html body #auth-modal .auth-login-btn:hover,html body #auth-modal .auth-google-btn:hover{transform:translateY(-2px)!important;filter:brightness(1.05)}
+html body #auth-modal .auth-login-btn:active,html body #auth-modal .auth-google-btn:active{transform:translateY(4px)!important;box-shadow:0 1px 0 #0c3d27,0 4px 8px #17643f33!important}
+html body #auth-modal button:focus-visible{outline:3px solid #d4a83c!important;outline-offset:3px}
+html body #auth-modal .auth-card.fb-verifying>:not(.fb-verify-box):not(.auth-close):not(h3){display:none!important}
+@media(max-width:760px) and (orientation:portrait){
+html body #auth-modal .auth-shell{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:clamp(110px,20dvh,210px) minmax(0,1fr)!important;width:min(100%,480px)!important;height:calc(100dvh - 16px)!important;max-height:860px!important;padding:6px!important;gap:6px!important;border-radius:28px!important}
+html body #auth-modal .auth-visual-copy{padding:10px 16px!important;right:35%;background:none}
+html body #auth-modal .auth-visual-copy h2{font-size:1.2rem!important}
+html body #auth-modal .auth-visual-copy p,html body #auth-modal .auth-visual-kicker{display:none!important}}
+@media(max-height:700px){
+html body #auth-modal .auth-card{padding-top:12px!important;padding-bottom:12px!important}
+html body #auth-modal .auth-card h3{font-size:1.7rem!important}
+html body #auth-modal .auth-subtitle{margin:2px 0 8px!important;font-size:.72rem!important}
+html body #auth-modal .auth-field{margin-bottom:7px!important}
+html body #auth-modal .auth-input-wrap,html body #auth-modal .auth-login-btn,html body #auth-modal .auth-google-btn{min-height:42px!important}
+html body #auth-modal .auth-divider{margin:10px 0 7px!important}
+html body #auth-modal .auth-options{margin:4px 0 8px!important}}
+@media(prefers-reduced-motion:reduce){html body #auth-modal *{animation:none!important;transition:none!important}}
+</style>
+<script id="ifx-liquid-3d-script">
+(function(){
+  var modal=document.getElementById('auth-modal');
+  var panel=modal&&modal.querySelector('.auth-visual');
+  if(!panel)return;
+  var still=matchMedia('(prefers-reduced-motion: reduce)');
+  var canvas=document.createElement('canvas');
+  canvas.className='ifx-liquid';canvas.setAttribute('aria-hidden','true');
+  panel.prepend(canvas);
+
+  var title=document.getElementById('auth-modal-title');
+  if(title)new MutationObserver(function(){
+    if(still.matches)return;
+    modal.querySelectorAll('.auth-card > :not(.auth-close):not(.fb-verify-box)').forEach(function(el,i){
+      if(el.animate)el.animate([{opacity:0,transform:'perspective(700px) translateY(10px) rotateX(-12deg)'},{opacity:1,transform:'none'}],{duration:420,delay:i*30,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});
+    });
+  }).observe(title,{childList:true,characterData:true,subtree:true});
+
+  function fallback(){var d=document.createElement('div');d.className='ifx-fallback';canvas.replaceWith(d);}
+  var gl=canvas.getContext('webgl',{antialias:false});
+  if(!gl)return fallback();
+  var fs=[
+  'precision mediump float;uniform vec2 r,m;uniform float t;',
+  'float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}',
+  'float map(vec3 p){',
+  ' float d=length(p)-.82+.07*sin(3.*p.x+t)*sin(3.*p.y+t*.8)*sin(3.*p.z+t*.6);',
+  ' d=smin(d,length(p-vec3(.78*sin(t*.55),.62*cos(t*.43),.25*sin(t*.3)))-.42,.45);',
+  ' d=smin(d,length(p-vec3(-.82*cos(t*.37),-.55*sin(t*.5),.3*cos(t*.4)))-.36,.45);',
+  ' d=smin(d,length(p-vec3(.9*cos(t*.29+2.),-.8*sin(t*.33),0.))-.2,.35);',
+  ' return d;}',
+  'vec3 env(vec3 d){',
+  ' vec3 c=mix(vec3(.02,.12,.08),vec3(.16,.45,.28),d.y*.5+.5);',
+  ' c+=vec3(1.,.98,.9)*pow(max(dot(d,normalize(vec3(-.6,.7,.6))),0.),40.);',
+  ' c+=vec3(.95,.74,.3)*pow(max(dot(d,normalize(vec3(.9,-.1,.3))),0.),12.);',
+  ' c+=vec3(.6,.95,.25)*pow(max(dot(d,normalize(vec3(.1,-.9,.2))),0.),5.)*.6;',
+  ' return c;}',
+  'void main(){',
+  ' vec2 uv=(gl_FragCoord.xy-.5*r)/min(r.x,r.y);uv.y-=.07;',
+  ' vec3 ro=vec3(m*.35,4.),rd=normalize(vec3(uv*2.9,0.)-ro);',
+  ' vec3 col=mix(vec3(.02,.1,.07),vec3(.1,.36,.23),exp(-2.5*dot(uv,uv)));',
+  ' col*=1.-.55*exp(-12.*dot((uv-vec2(0.,-.43))*vec2(1.,4.),(uv-vec2(0.,-.43))*vec2(1.,4.)));',
+  ' float s=2.,d=0.;bool hit=false;',
+  ' for(int i=0;i<48;i++){d=map(ro+rd*s);if(d<.004){hit=true;break;}s+=d*.85;if(s>6.)break;}',
+  ' if(hit){vec3 p=ro+rd*s;vec2 e=vec2(.01,0.);',
+  '  vec3 n=normalize(vec3(map(p+e.xyy)-map(p-e.xyy),map(p+e.yxy)-map(p-e.yxy),map(p+e.yyx)-map(p-e.yyx)));',
+  '  float f=pow(1.-max(dot(n,-rd),0.),3.);',
+  '  vec3 inside=env(refract(rd,n,.75))*vec3(.45,1.3,.75)+vec3(.02,.2,.11);',
+  '  inside+=vec3(.45,.75,.12)*pow(max(dot(n,normalize(vec3(.4,-.8,.3))),0.),2.)*.7;',
+  '  col=mix(inside,env(reflect(rd,n))*1.5,.12+.8*f);',
+  '  col+=pow(max(dot(reflect(rd,n),normalize(vec3(-.5,.6,.65))),0.),90.);}',
+  ' for(int i=0;i<18;i++){float k=float(i);',
+  '  vec2 q=vec2(sin(k*12.9)*.75+.03*sin(t*.4+k),mod(k*.137+t*(.012+.001*k),1.6)-.8);',
+  '  col+=mix(vec3(.95,.78,.35),vec3(.7,1.,.45),mod(k,2.))*.0000025/(dot(uv-q,uv-q)+.00001)*.6;}',
+  ' gl_FragColor=vec4(col,1.);}'].join('\n');
+  var prog=gl.createProgram();
+  [[gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'],[gl.FRAGMENT_SHADER,fs]].forEach(function(s){
+    var o=gl.createShader(s[0]);gl.shaderSource(o,s[1]);gl.compileShader(o);gl.attachShader(prog,o);
+  });
+  gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog,gl.LINK_STATUS))return fallback();
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  var a=gl.getAttribLocation(prog,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+  var R=gl.getUniformLocation(prog,'r'),T=gl.getUniformLocation(prog,'t'),M=gl.getUniformLocation(prog,'m');
+  var frame=0,last=0,time=4,mx=0,my=0,x=0,y=0;
+  function draw(now){
+    frame=0;
+    if(!modal.classList.contains('open')||document.hidden)return;
+    if(!still.matches)frame=requestAnimationFrame(draw);
+    if(now-last<32&&!still.matches)return;
+    if(!still.matches)time+=Math.min(now-last,60)/1400;
+    last=now;x+=(mx-x)*.05;y+=(my-y)*.05;
+    var w=Math.round(canvas.clientWidth*.85),h=Math.round(canvas.clientHeight*.85);
+    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);}
+    gl.uniform2f(R,w,h);gl.uniform1f(T,time);gl.uniform2f(M,x,y);gl.drawArrays(gl.TRIANGLES,0,3);
+  }
+  function start(){if(!frame)frame=requestAnimationFrame(draw);}
+  modal.addEventListener('pointermove',function(e){if(!still.matches){mx=e.clientX/innerWidth-.5;my=.5-e.clientY/innerHeight;}});
+  new MutationObserver(start).observe(modal,{attributes:true,attributeFilter:['class']});
+  document.addEventListener('visibilitychange',start);
+  addEventListener('resize',start);
+  start();
+})();
+</script>
+<style id="ifx-auth-tabs-style">
+html body #auth-modal .ifx-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;flex-shrink:0;padding:5px;margin:0 0 14px;border-radius:18px;background:#e3efde;box-shadow:inset 0 2px 6px #2c5a2e24}
+html body #auth-modal .ifx-tabs button{min-height:38px;border:0;border-radius:14px;background:transparent;color:#4c6250;font-weight:700;cursor:pointer;transition:background .25s,box-shadow .25s,color .25s}
+html body #auth-modal .ifx-tabs button[aria-pressed="true"]{background:#fff;color:#103522;box-shadow:0 3px 0 #c6d8bf,0 6px 14px #24502a26}
+html body #auth-modal .ifx-note{margin:0 0 10px;font-size:.75rem;text-align:center;color:#b42336;flex-shrink:0}
+</style>
+<script id="ifx-auth-tabs-script">
+(function(){
+  var modal=document.getElementById('auth-modal');
+  var card=modal&&modal.querySelector('.auth-card');
+  var title=document.getElementById('auth-modal-title');
+  var sub=card&&card.querySelector('.auth-subtitle');
+  var action=card&&card.querySelector('.auth-login-btn');
+  if(!card||!title||!sub||!action)return;
+  var tabs=document.createElement('div');
+  tabs.className='ifx-tabs';
+  tabs.innerHTML='<button type="button" data-tab="login">Log in</button><button type="button" data-tab="signup">Sign up</button>';
+  var note=document.createElement('p');
+  note.className='ifx-note';note.setAttribute('role','status');note.hidden=true;
+  sub.after(tabs,note);
+  tabs.style.order=note.style.order=getComputedStyle(sub).order;
+  var pending=null;
+  function mode(){return /welcome/i.test(title.textContent)?'login':'signup';}
+  function sync(){tabs.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.tab===mode());});}
+  tabs.addEventListener('click',function(e){
+    var b=e.target.closest('button');
+    if(!b||b.dataset.tab===mode())return;
+    var real=card.querySelector('[data-fb="switch-mode"]');
+    if(real){real.click();return;}
+    var login=b.dataset.tab==='login';
+    pending=b.dataset.tab;
+    title.textContent=login?'Welcome back':'Create account';
+    sub.textContent=login?'Log in to continue your IELTS preparation':'Create your free account and start preparing';
+    action.childNodes[0].nodeValue=login?'Log in ':'Create account ';
+    note.textContent='The sign-in service has not loaded yet. Check your connection and open the site from its web address.';
+    note.hidden=false;
+  });
+  new MutationObserver(sync).observe(title,{childList:true,characterData:true,subtree:true});
+  new MutationObserver(function(_,o){
+    var real=card.querySelector('[data-fb="switch-mode"]');
+    if(!real)return;
+    o.disconnect();note.hidden=true;
+    if(pending==='login')real.click();
+  }).observe(card,{childList:true});
+  sync();
+})();
+</script>
