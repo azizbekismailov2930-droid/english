@@ -9920,3 +9920,8 @@ html body #auth-modal .ifx-note{margin:0 0 10px;font-size:.75rem;text-align:cent
   sync();
 })();
 </script>
+<style id="ifx-auth-msg-fix">
+html body #auth-modal .auth-card>*{flex-shrink:0!important}
+html body #auth-modal .auth-card .fb-msg{height:auto!important;max-height:none!important;overflow:visible!important;margin:4px 0 8px!important;line-height:1.45!important;overflow-wrap:anywhere}
+html body #auth-modal .auth-card .fb-msg:empty{min-height:0!important;margin:0!important}
+</style>
